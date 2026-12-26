@@ -1,0 +1,29 @@
+{
+  "revision/show-how-one-decision-travels": [
+    "product",
+    "design-systems"
+  ],
+  "systems/start-with-familiar-parts-and-leave-the-distinctive-decision-open": [
+    "product",
+    "design-systems"
+  ],
+  "systems/carry-behavior-through-visual-changes": [
+    "design-systems",
+    "motion"
+  ],
+  "systems/expose-the-exception-people-keep-needing": [
+    "design-systems"
+  ],
+  "systems/try-the-content-before-choosing-the-component": [
+    "design-systems",
+    "content"
+  ],
+  "systems/share-the-behavior-across-platforms": [
+    "design-systems",
+    "engineering"
+  ],
+  "systems/build-the-part-others-cannot-finish-themselves": [
+    "architecture",
+    "design-systems"
+  ]
+}

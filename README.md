@@ -8,7 +8,7 @@ Remix Design Systems is part of Remix, a small family of AI design partners. [Re
 
 ## How it works
 
-Remix Design Systems is two skills and a library of notes. A skill is a plain text file of instructions for your AI. The library holds 7 decisions distilled from interviews and articles, and you can add your own.
+Remix Design Systems is two skills and a library of notes. A skill is a plain text file of instructions for your AI. The library holds 8 decisions distilled from interviews and articles, and you can add your own.
 
 1. **Get it.** Download this repository. Attach one file to a chat app, or run one command for a coding agent. Both are described below.
 2. **Bring a brief.** Type “Use remix-ds” and name a component or a rule, or ask it to find one worth testing.
@@ -42,7 +42,7 @@ python3 -B install.py
 python3 -B core/library.py status
 ```
 
-On a new installation expect `standard | 7 shared | 0 private | 7 total`. Open a fresh conversation in your agent. If your current session still shows the old list, restart the client.
+On a new installation expect `standard | 8 shared | 0 private | 8 total`. Open a fresh conversation in your agent. If your current session still shows the old list, restart the client.
 
 ## Try it
 

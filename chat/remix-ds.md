@@ -212,6 +212,14 @@ These notes paraphrase published accounts. Timestamps refer to transcripts. We d
 
 **Try** building focus management, keyboard dismissal and focus return into a shared dialog. Leave teams room to write the decision in their own words. Give a new team a real task. If they must write custom code for an accessible title, the system left them the wrong work.
 
+### Give prototypes one shared playground
+
+**Source summary** Schwaibold described a prototype environment for the Shopify admin with a developer panel inside it. His designers build changes and demos directly in that environment. Once a demo reaches a point the team agrees on, each person branches off to build a version, and the versions come back into the same demo and the same language. He said this code is not production code and would not be allowed into the main repository. [Marvin Schwaibold · 17:12](https://www.youtube.com/watch?v=eojywvxqoLc&t=1032s) [Marvin Schwaibold · 17:29](https://www.youtube.com/watch?v=eojywvxqoLc&t=1049s) [Marvin Schwaibold · 18:24](https://www.youtube.com/watch?v=eojywvxqoLc&t=1104s)
+
+**Remix’s take** If every exploration starts from the same running build, the system’s parts and vocabulary come along for free, and ideas can be compared side by side. Keeping the playground out of production lets designers move without a review of every change. He described the practice. He did not report what it changed.
+
+**Try** giving designers one running copy of the product that already uses the system’s components. Let each exploration branch from it and return to it. Check whether explorations reuse system parts more often, and how much of a prototype engineers can carry into production.
+
 ## Library: component guidance
 
 Look up a decision when reviewing primary button hierarchy, an action menu, a confirmation dialog or a toast with Undo. Five systems give us different ways to ask where a convention stops working. Check the behavior in the product before choosing a rule.

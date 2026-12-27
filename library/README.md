@@ -28,7 +28,7 @@ The [digest format](schema/decision.md) describes how to add personal notes. The
 
 ## Component guidance
 
-The [Design Systems Library](design-systems/README.md) is a second source. It compares official guidance on buttons, menus, dialogs and toasts across five design systems. The separate `ds` lookup reads it, and it is not counted among the notes above.
+The [Design Systems Library](design-systems/README.md) is a second source. It compares official guidance on buttons, menus, dialogs, toasts, switches and pager navigation across five design systems. The separate `ds` lookup reads it, and it is not counted among the notes above.
 
 ## Reuse the notes
 

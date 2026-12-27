@@ -10,11 +10,11 @@ LIBRARY = Path(__file__).resolve().parents[1] / "library" / "design-systems" / "
 HOSTS = {"carbon": "www.carbondesignsystem.com", "fluent": "fluent2.microsoft.design",
          "primer": "primer.style", "patternfly": "www.patternfly.org",
          "uswds": "designsystem.digital.gov"}
-COMPONENTS = ("button", "menu", "dialog", "toast")
+COMPONENTS = ("button", "menu", "dialog", "toast", "switch", "pager")
 
 
 def arguments(cmd):
-    cmd.add_argument("topic", nargs="?", help="button, menu, dialog, toast or one ID, e.g. button.carbon")
+    cmd.add_argument("topic", nargs="?", help="button, menu, dialog, toast, switch, pager or one ID, e.g. button.carbon")
     cmd.add_argument("--system", choices=sorted(HOSTS))
     output = cmd.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true", help="Output records for a Rule Lab snapshot")
@@ -88,7 +88,7 @@ def run(args):
             if args.topic in (None, r["component"], r["id"])
             and args.system in (None, r["system"])]
     if not rows:
-        raise ValueError("No match. Choose button, menu, dialog, toast or an ID such as button.carbon.")
+        raise ValueError("No match. Choose button, menu, dialog, toast, switch, pager or an ID such as button.carbon.")
     if args.extract:
         if len(rows) != 1 or sys.stdin.isatty():
             raise ValueError("Pipe one source page into ds <id> --extract.")

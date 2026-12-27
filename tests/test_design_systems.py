@@ -2,6 +2,7 @@
 from itertools import product
 import json
 import os
+import re
 import runpy
 from pathlib import Path
 import subprocess
@@ -26,12 +27,13 @@ class DesignSystems(unittest.TestCase):
 
     def test_coverage_and_analogies(self):
         rows = json.loads(self.lookup("--json", "--standard"))
-        ids = {a+"."+b for a, b in product(("button", "menu", "dialog", "toast"),
+        ids = {a+"."+b for a, b in product(("button", "menu", "dialog", "toast", "switch", "pager"),
                ("carbon", "fluent", "primer", "patternfly", "uswds"))}
         self.assertEqual(len(rows), len(ids))
         self.assertEqual({r["id"] for r in rows}, ids)
         self.assertEqual({r["id"] for r in rows if r["scope"] == "Adjacent"},
-                         {"menu.uswds", "toast.uswds"})
+                         {"menu.uswds", "toast.uswds", "switch.uswds"} |
+                         {i for i in ids if i.startswith("pager.")})
         for row in rows:
             self.assertTrue(row["url"].startswith("https://"))
             for field in ("section", "reviewed", "guidance", "limit", "try", "cue"):
@@ -41,7 +43,7 @@ class DesignSystems(unittest.TestCase):
         shared = self.lookup("toast", "--json", "--standard")
         self.assertEqual(shared, self.lookup("toast", "--personal", "--json"))
         self.assertEqual(len(json.loads(shared)), 5)
-        self.assertEqual(len(json.loads(self.lookup("--system", "primer", "--json"))), 4)
+        self.assertEqual(len(json.loads(self.lookup("--system", "primer", "--json"))), 6)
         self.assertEqual(self.lookup("dialog.primer"), self.lookup("dialog", "--system", "primer"))
         self.assertIn("No match", self.lookup("dialog.primer", "--system", "fluent", ok=False))
         self.assertIn("No match", self.lookup("typo", ok=False))
@@ -55,6 +57,23 @@ class DesignSystems(unittest.TestCase):
             self.assertEqual(row["id"], "button." + row["system"])
             self.assertEqual(row["scope"], "Direct")
         self.assertEqual(self.lookup("button.carbon"), self.lookup("button", "--system", "carbon"))
+
+    def test_rule_lab_sources_match_offline_lookup(self):
+        html = (ROOT/"tools/rule-lab/index.html").read_text(encoding="utf-8")
+        data = html.split("/*LIBRARY_START*/", 1)[1].split("/*LIBRARY_END*/", 1)[0]
+        snapshot = json.loads(data)
+        records = {r["id"]: r for r in json.loads(self.lookup("--json", "--standard"))}
+        links = html.split("const inquiries={", 1)[1].split("const inExperiment=", 1)[0]
+        references = set(re.findall(r"'([a-z]+[.][a-z]+)'", links))
+        self.assertEqual(len(snapshot), len(references))
+        self.assertEqual({r["id"] for r in snapshot}, references)
+        for record in snapshot:
+            self.assertEqual(record, records[record["id"]])
+        for component in ("switch", "pager"):
+            self.assertTrue(any(r["component"] == component for r in snapshot))
+            self.assertEqual(len(json.loads(self.lookup(component, "--json", "--standard"))), 5)
+        self.assertIn("toast.primer", references)
+        self.assertIn("dialog.carbon", references)
 
     def test_review_dates_are_local_to_each_source(self):
         with tempfile.TemporaryDirectory() as tmp:

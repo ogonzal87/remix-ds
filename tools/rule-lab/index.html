@@ -569,28 +569,399 @@ body[data-lab="pager"] #dialogContent .pgRef+p{margin-top:4px}
   body[data-lab="pager"] .pgMock:has(.pgToast){padding-bottom:50px}
   body[data-lab="pager"] .pgTabs,body[data-lab="pager"] .pgHeading{margin-bottom:9px}
 }
-/* LAB:styles */
+
 .mock .wordmark{display:flex;align-items:center;gap:4px;letter-spacing:-.045em;color:#321738;font-size:16px;font-weight:800}
 .mock .wordmark svg{color:#c44752;flex:none}
+/* One named set of independent scenarios across Rule Lab. */
+#b-mobile{display:none}
+.scenarios{display:flex;align-items:center;gap:clamp(16px,2.45vw,40px)}
+.scTitle{color:var(--quiet);font-size:14px;font-weight:565;letter-spacing:-.012em;flex:none}
+.scenarios nav{margin-inline:0;flex:1;min-width:0}
+.u-nav #u-steps{justify-content:flex-start;gap:clamp(14px,3vw,49px)}
+.u-nav #u-steps::before,.u-nav #u-steps::after{display:none}
+.u-nav #u-steps [aria-current]{box-shadow:inset 0 -2px var(--hot);border-radius:0}
+body[data-workbench]{--b-warm:#b13b11;--b-green:#26613c;--b-divider:rgb(27 39 18 / 11%);--b-quiet:#5a5e55}
+body[data-workbench] #standardLab{width:min(1160px,91.5%);margin:0 auto;padding-bottom:24px}
+body[data-workbench] #standardLab>h1,body[data-workbench] .lede{display:none}
+body[data-workbench] :is(button,select){min-height:44px}
+body[data-workbench] #component{width:100px}
+body[data-workbench] .tools .source{gap:8px}
+body[data-workbench] .close{width:44px}
+body[data-workbench] :is(textarea,#draft){font-size:16px}
+body[data-workbench] dialog{overscroll-behavior:contain}
+body[data-workbench]:has(dialog[open]){overflow:hidden}
+body[data-workbench] .scenarios{height:clamp(86px,11.75svh,120px);margin-bottom:clamp(6px,1vh,14px)}
+body[data-workbench] .scTitle{font-weight:640;color:var(--text);border-right:1px solid #d8dad4;padding:3px clamp(16px,2.5vw,40px) 3px 0}
+body[data-workbench] #cases{margin:0;border:0;display:flex;justify-content:space-between;gap:10px;overflow:visible}
+body[data-workbench] #cases button{padding:0 7px;height:46px;font-weight:585;letter-spacing:-.022em;border-radius:9px;gap:8px}
+body[data-workbench] #cases button[aria-current]{box-shadow:inset 0 -2px var(--hot);border-radius:0}
+body[data-workbench] #cases button[aria-current] svg{color:var(--b-warm)}
+body[data-workbench] #cases button.done svg{color:var(--b-green);stroke-width:2.4}
+body[data-workbench] .workspace{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(36px,6.5vw,98px);min-height:0}
+body[data-workbench] aside{border:0;box-shadow:none;background:transparent;padding:10px 0;grid-area:1 / 1;gap:0;min-width:0}
+.b-base{margin-bottom:clamp(22px,3.8vh,42px)}
+.b-base span,.b-statement span{display:flex;gap:9px;align-items:center;font-size:13px;letter-spacing:-.008em;font-weight:660;color:var(--b-warm)}
+.b-base span:before{content:"";width:21px;height:2px;background:var(--hot);border-radius:2px}
+.b-base p{font-size:16px;color:#434640;font-weight:515;margin-top:6px;letter-spacing:-.025em}
+#b-question{font-size:clamp(35px,3.4vw,50px);letter-spacing:-.048em;line-height:1.055;max-width:19ch;text-wrap:balance;font-weight:625;margin:0}
+.b-context{margin-top:15px;font-size:clamp(16px,1.24vw,18px);letter-spacing:-.017em;line-height:1.46;max-width:46ch;color:var(--b-quiet)}
+.b-choices{display:grid;gap:14px;margin-top:clamp(21px,3vh,30px)}
+.b-choices fieldset{margin:0}
+.b-choices legend{letter-spacing:-.02em;font-size:15px;line-height:1.34;font-weight:640;margin:0 0 9px}
+body[data-workbench] .inline{padding:4px;gap:3px;background:#eaece7;border-radius:15px;box-shadow:inset 0 0 0 1px rgb(29 35 16 / 3%)}
+body[data-workbench] .inline button{font-size:14px;line-height:1.15;min-width:0;white-space:normal;font-weight:600;color:#54574f}
+body[data-workbench] .inline button[aria-pressed=true]{color:#171914;background:white;box-shadow:0 0 0 1px rgb(13 15 12 / 4%),0 1px 2px rgb(13 15 12 / 6%),0 4px 10px -4px rgb(10 14 10 / 13%)}
+body[data-workbench] .inline button:focus-visible{outline-offset:0}
+body[data-workbench] #results{margin-top:clamp(19px,3.3vh,34px);padding:clamp(10px,1.7vh,18px) 0 0;border-top:1px solid var(--b-divider);min-height:133px}
+.b-impact{display:flex;flex-direction:column}
+.b-legend,.b-legend>span,.b-bar,.b-check div,.b-entry .b-visit{display:flex;align-items:center;gap:8px}
+.b-legend{font-size:14px;font-weight:640;min-height:44px;line-height:1.24;letter-spacing:-.014em}
+.b-legend>span:first-child svg{color:var(--b-warm)}
+.b-legend .b-exception{color:#8b471b;background:#fae9da;border-radius:20px;line-height:1;font-size:12px;padding:6px 9px;font-weight:610}
+.b-legend .b-saved{color:var(--b-green);gap:5px;padding:0 6px;margin-left:-6px;border-radius:9px;font-weight:630;font-size:14px}
+body[data-workbench] #results p.b-legacy{font-size:13px;margin-top:8px;color:var(--b-quiet)}
+@media(max-width:370px){.b-legend .b-saved{font-size:13px}.b-legend .b-saved svg:last-child{display:none}}
+.b-legend .b-small{min-width:44px;font-size:13px;color:var(--b-quiet);margin-left:auto;padding-inline:8px;gap:5px}
+body[data-workbench] #results p{font-size:16px;letter-spacing:-.018em;color:#3e413b;line-height:1.43;margin-top:0;max-width:47ch}
+body[data-workbench] #decision{margin-top:14px}
+.b-bar{gap:18px;flex-wrap:wrap}
+#b-main{min-width:182px}
+body[data-workbench] #decision .dark{font-size:15px;letter-spacing:-.02em;gap:14px;min-height:48px;padding:0 22px}
+body[data-workbench] #note{margin:0;padding:0 10px;gap:7px;font-weight:550}
+#b-noteBox label{display:block;margin-bottom:8px;font-size:14px;font-weight:615}
+body[data-workbench] #thought{line-height:1.42;resize:vertical}
+body[data-workbench] .stage{grid-area:1 / 2;align-self:stretch;min-height:clamp(575px,calc(100svh - 232px),708px);border-radius:28px;padding:11px 20px 18px;background:radial-gradient(#cdcec8 .72px,transparent .94px) 0 0/16px 16px,#eeefe9;box-shadow:inset 0 0 0 1px #1e200d0e}
+body[data-workbench] .stagebar{padding:0 0 0 4px;margin-right:-7px}
+body[data-workbench] #demo{padding:14px 5%}
+body[data-workbench] .mock{width:min(100%,500px);padding:clamp(20px,2vw,28px);border-radius:26px;box-shadow:0 0 0 1px #1218130c,0 2px 5px #181a130a,0 19px 52px -16px #2c2e2140}
+body[data-workbench] .mock .mheader{margin-bottom:20px}
+body[data-workbench] .mock h2{font-size:clamp(22px,2vw,28px);letter-spacing:-.043em}
+body[data-workbench] .mock .queue h2,body[data-workbench] .queue h2{margin-bottom:10px}
+body[data-workbench] .mock .pp{min-height:46px}
+body[data-workbench] .mock button{transition:background-color .15s,transform .15s var(--ease-out-soft),box-shadow .15s,color .15s}
+body[data-workbench] .mock.queue .row{gap:14px;padding-block:7px}
+body[data-workbench] .mock.queue .pp{min-height:44px;font-size:14px}
+body[data-workbench] #safety{font-size:12px;color:#565953;padding:10px 0 0;font-weight:480;line-height:1.4}
+body[data-workbench] .mock .hero h2{margin-bottom:8px}
+.b-check,.b-statement{border-radius:16px;background:#f3f4ef;padding:18px 20px;margin:20px 0}
+.b-check div{justify-content:space-between;padding:4px 0;font-size:14px}
+.b-check b{font-weight:630;white-space:nowrap}
+.b-check p{margin-top:8px;font-size:14px}
+.b-details summary{min-height:44px;line-height:1.35;display:list-item;padding:14px 0 4px}
+.b-details{margin-top:15px;border-top:1px solid var(--line)}
+.b-details p,.b-count,.b-reason{font-size:14px;line-height:1.45}
+.b-statement p{color:var(--text);font-size:21px;line-height:1.27;letter-spacing:-.034em;font-weight:590;margin-top:5px}
+body[data-workbench] #dialogContent h3{margin-top:24px}
+.b-entry{padding:0 0 15px;border-bottom:1px solid var(--line)}
+.b-entry p{font-size:15px;line-height:1.48}
+.b-entry .b-reason{color:#4c5146;border-left:2px solid #c4c5bd;padding-left:11px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b-visit,.b-link{border-radius:9px;padding-inline:9px;margin-left:-9px;color:#2c536e}
+.b-entry .b-visit{width:calc(100% + 18px);justify-content:space-between;text-align:left}
+body[data-workbench] #draft{max-height:51svh;line-height:1.43}
+@media(prefers-reduced-motion:no-preference){
+ .b-kept .b-saved svg:first-child{animation:b-check .21s var(--ease-out-soft)}
+ @keyframes b-check{from{transform:scale(.78);opacity:.42}}
+}
+@media(min-width:821px) and (max-height:815px){
+ body[data-workbench] #standardLab{padding-bottom:15px}
+ body[data-workbench] .scenarios{height:72px;margin-bottom:4px}
+ body[data-workbench] aside{padding:6px 0}
+ .b-base{margin-bottom:20px}
+ #b-question{font-size:clamp(32px,3.02vw,40px)}
+ .b-context{margin-top:10px;font-size:16px}
+ .b-choices{gap:10px;margin-top:19px}
+ .b-choices legend{font-size:14px;margin-bottom:6px}
+ body[data-workbench] #results{margin-top:17px;padding-top:6px;min-height:119px}
+ body[data-workbench] #decision{margin-top:7px}
+ body[data-workbench] .stage{min-height:clamp(486px,calc(100svh - 151px),634px);padding:4px 18px 13px}
+ body[data-workbench] #demo{padding:7px 3%}
+ body[data-workbench] .mock{max-width:445px;padding:21px}
+ body[data-workbench] .mock .mheader{margin-bottom:14px}
+ body[data-workbench] .mock.queue .row{padding:4px 0}
+ body[data-workbench] .stagebar{min-height:44px}
+ body[data-workbench] #safety{padding-top:6px}
+}
+@media(min-width:821px) and (max-width:1060px){
+ body[data-workbench] #standardLab{width:94%}
+ body[data-workbench] .workspace{gap:33px;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)}
+ body[data-workbench] .stage{padding-inline:13px}
+ body[data-workbench] #demo{padding-inline:2%}
+ body[data-workbench] .mock{padding:18px}
+ body[data-workbench] #cases button{font-size:14px;gap:6px;padding-inline:3px}
+ body[data-workbench] .scenarios{gap:14px}
+ body[data-workbench] .scTitle{padding-right:16px}
+ body[data-workbench] .actions .pp{padding:0 10px;font-size:14px}
+ .b-bar{gap:9px}
+ body[data-workbench] #results{min-height:141px}
+}
+@media(max-width:925px){
+ body[data-workbench] #cases button>svg{display:none}
+}
+
+@media(max-width:820px){
+ .scenarios:not(.u-nav){display:block}
+ .scenarios:not(.u-nav)>.scTitle{display:block;font-size:13px;margin-top:15px}
+ .scenarios:not(.u-nav)>nav{margin-top:2px}
+ .u-nav{gap:14px}
+ .u-nav #u-steps{justify-content:space-between;gap:4px}
+ body[data-workbench] #standardLab{width:min(94%,560px);padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ body[data-workbench] .scenarios{height:auto;margin-bottom:16px}
+ body[data-workbench] .scTitle,body[data-workbench] #cases{display:none}
+ body[data-workbench] #b-mobile{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:60px;border-bottom:1px solid var(--line)}
+ #b-mobile label{color:var(--quiet);font-size:13px;font-weight:540}
+ #b-mobile div{position:relative;display:flex;align-items:center}
+ #b-mobile select{font:610 16px DM,system-ui,sans-serif;color:var(--text);background:transparent;letter-spacing:-.025em;text-align:right;border:0;padding:0 24px 0 4px;appearance:none;max-width:100%}
+ #b-mobile select:focus-visible{outline:3px solid #405dd4}
+ #b-mobile svg{position:absolute;right:4px;pointer-events:none}
+ body[data-workbench] .workspace{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ body[data-workbench] aside{display:contents}
+ body[data-workbench] #test{order:-1}
+ .b-base{margin:0 0 12px}
+ .b-base span{font-size:12px;gap:6px}
+ .b-base span:before{width:14px}
+ .b-base p{font-size:14px;margin-top:3px}
+ #b-question{font-size:clamp(26px,6.6vw,35px);max-width:100%;letter-spacing:-.043em;text-wrap:pretty}
+ .b-context{font-size:15px;line-height:1.4;max-width:none;margin-top:8px}
+ .b-choices{gap:8px;margin-top:15px}
+ .b-choices legend{font-size:14px;margin-bottom:5px}
+ body[data-workbench] .stage{margin-top:14px;min-height:0;border-radius:20px;padding:0 14px 10px}
+ body[data-workbench] #demo{padding:1px 1% 4px}
+ body[data-workbench] .mock{padding:16px;border-radius:18px;max-width:418px}
+ body[data-workbench] .mock h2{font-size:22px;margin-bottom:14px}
+ body[data-workbench] .mock .mheader{margin-bottom:12px}
+ body[data-workbench] .mock .pp{font-size:14px;min-height:44px;padding-inline:13px}
+ body[data-workbench] .pair .pp{margin-top:11px}
+ body[data-workbench] .stagebar{font-size:12px;padding-top:0}
+ body[data-workbench] #safety{padding-top:6px;font-size:11.5px}
+ body[data-workbench] #results{padding:0;border:none;min-height:0;margin-top:8px}
+ body[data-workbench] #results p{font-size:15px}
+ body[data-workbench] #decision{margin-top:16px}
+ #b-main{flex:1}
+ .b-bar{gap:10px}
+ body[data-workbench] .inline button{font-size:14px;padding:0 3px}
+ body[data-workbench] #component{font-size:16px}
+}
+@media(max-width:575px){
+ .u-nav{display:block}
+ .u-nav .scTitle{display:block;font-size:12px;padding-top:12px}
+ .u-nav #u-steps{min-height:51px;margin-bottom:4px}
+ body[data-workbench] #standardLab{width:calc(100% - 30px)}
+ body[data-workbench] #component{width:82px}
+ body[data-workbench] .tools .source{width:44px}
+ body[data-workbench] .mock .actions{gap:9px}
+ body[data-workbench] .mock .actions .pp{font-size:13px;gap:4px;padding-inline:9px}
+ body[data-workbench] .mock.queue .row{padding:5px 0;gap:9px}
+ body[data-workbench] .mock.queue .pp{font-size:13px}
+ .b-choices fieldset+fieldset{display:flex;align-items:center;gap:8px}
+ .b-choices fieldset+fieldset .inline{flex:1}
+ .b-choices fieldset+fieldset legend{float:left;width:25%;margin:0}
+ body[data-workbench] .inline button{font-size:13px}
+ .b-check{padding:14px}
+ .b-check div{font-size:13px}
+}
+@media(max-width:370px){
+ body[data-workbench] #component{width:73px;font-size:14px}
+ body[data-workbench] .tools .dark{padding:0 8px}
+ body[data-workbench] .tools .source{width:44px}
+ body[data-workbench] .stage{padding-inline:9px}
+ body[data-workbench] .mock{padding:13px}
+ body[data-workbench] .mock .actions{flex-wrap:wrap}
+ body[data-workbench] .mock .actions .pp{font-size:13px}
+ body[data-workbench] .inline button{font-size:12.5px}
+ #b-main{min-width:158px}
+ body[data-workbench] #decision .dark{font-size:14px;gap:7px;padding-inline:10px}
+ .b-legend{font-size:13px;gap:5px}
+ .b-legend .b-small{padding-inline:5px}
+ .b-legend .b-exception{font-size:11px;padding:5px 7px}
+ .b-legend .b-small svg{display:none}
+ #b-mobile select{font-size:15px;max-width:160px}
+}
+/* Keep the experiment visible while the designer tries alternatives. */
+body[data-workbench] .inline .b-stored{gap:6px}
+.b-stored:after{content:"";width:8px;height:4px;border:solid var(--b-green);border-width:0 0 1.75px 1.75px;transform:rotate(-45deg) translateY(-1px)}
+body[data-workbench] #standardLab>h1{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body[data-workbench] .scenarios .scTitle{display:block}
+body[data-workbench] .b-legend>span:first-child{min-width:0}
+body[data-workbench] .b-statement p{font-size:20px}
+body[data-workbench] .b-visit{display:flex;justify-content:space-between;text-align:left;width:calc(100% + 18px)}
+.b-check div{line-height:1.4}
+@media(min-width:821px){
+ body[data-workbench] .workspace:has(fieldset+fieldset) #b-question{font-size:clamp(32px,3vw,44px)}
+ body[data-workbench] .workspace:has(fieldset+fieldset) .b-base{margin-bottom:23px}
+ body[data-workbench] .workspace:has(fieldset+fieldset) #results{min-height:117px;margin-top:18px;padding-top:6px}
+ body[data-workbench] .workspace:has(fieldset+fieldset) #decision{margin-top:8px}
+ body[data-workbench] .b-choices fieldset+fieldset{display:flex;align-items:center;gap:10px}
+ body[data-workbench] .b-choices fieldset+fieldset legend{float:left;width:26%;margin-bottom:0}
+ body[data-workbench] .b-choices fieldset+fieldset .inline{flex:1}
+}
+@media(min-width:821px) and (max-height:775px){
+ body[data-workbench] .workspace:has(fieldset+fieldset) #b-question{font-size:clamp(30px,2.7vw,38px)}
+ body[data-workbench] .workspace:has(fieldset+fieldset) .b-base{margin-bottom:15px}
+ body[data-workbench] .workspace:has(fieldset+fieldset) .b-choices{margin-top:13px}
+ body[data-workbench] .workspace:has(fieldset+fieldset) #results{min-height:105px;margin-top:11px;padding-top:2px}
+}
+@media(max-width:820px){
+ body[data-workbench] .scenarios:not(.u-nav)>.scTitle{display:none}
+ body[data-workbench] .scenarios{margin:0 0 12px}
+ body[data-workbench] :is(#results,#decision){order:1}
+ body[data-workbench] .b-choices{margin-top:11px}
+ body[data-workbench] .b-base{margin-bottom:10px}
+ body[data-workbench] .b-context{margin-top:6px}
+ body[data-workbench] #results{margin-top:6px}
+ body[data-workbench] #decision{margin-top:10px}
+ body[data-workbench] .stage{margin-top:11px}
+ body[data-workbench] #b-mobile{min-height:52px}
+ body[data-workbench] .b-legend{min-height:39px}
+ body[data-workbench] .b-legend:has(button){min-height:44px}
+ body[data-workbench] .b-choices fieldset+fieldset .inline{min-width:0}
+ body[data-workbench] .inline .b-stored{gap:3px}
+ body[data-workbench] #safety{font-size:12px}
+}
+@media(max-width:575px){
+ body[data-workbench] .poster{aspect-ratio:1/1.07;background-size:100% 100%,200% auto;background-position:left 47%}
+ body[data-workbench] .poster small:first-child{display:none}
+ body[data-workbench] .poster .type{font-size:16cqw}
+ body[data-workbench] .poster small:last-child{font-size:5cqw;bottom:0;text-shadow:0 1px 4px #1f1408a3}
+ body[data-workbench] .mock .mheader{margin-bottom:9px}
+ body[data-workbench] .mock h2{font-size:20px;margin-bottom:10px}
+ body[data-workbench] .b-choices fieldset+fieldset .inline button{font-size:12.7px}
+ body[data-workbench] .mock{padding:14px}
+}
+@media(max-width:370px){
+ body[data-workbench] .inline .b-stored:after{display:none}
+ body[data-workbench] .b-legend .b-small{padding:0 4px}
+ body[data-workbench] .b-legend>span:first-child{gap:5px}
+ .scenarios.u-nav{margin-bottom:6px}
+}
+
+
+/* Button rule. Keep the same structure in the live preview and saved draft. */
+body[data-workbench] .b-legend {flex-wrap:wrap;row-gap:2px}
+body[data-workbench] .b-legend .br-preview{padding:0 6px;margin-left:-6px;border-radius:9px;color:#2c536e;font-size:14px;font-weight:630;gap:5px}
+body[data-workbench] .b-legend .br-example{padding:6px 9px;font-size:12px;line-height:1;border-radius:20px;background:#edf1ed;color:#365742}
+body[data-workbench] #dialogContent .b-statement h3{margin:0 0 8px;color:var(--b-warm);font-size:14px;font-weight:650}
+body[data-workbench] .b-statement{margin:18px 0 8px}
+body[data-workbench] .b-statement p{line-height:1.36;text-wrap:pretty}
+body[data-workbench] .b-statement mark{background:#f9e2c7;color:inherit;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body[data-workbench] .br-trace{margin:0 0 12px;border:none}
+body[data-workbench] .br-trace summary{padding:10px 0;font-size:14px;cursor:pointer;color:#2c536e}
+body[data-workbench] .br-trace p{margin:0 0 10px}
+body[data-workbench] .br-trace strong,body[data-workbench] .b-reason strong{display:block;font-weight:610;color:var(--text);margin-bottom:3px}
+body[data-workbench] #dialogContent .br-group h3{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:19px}
+body[data-workbench] .br-group h3 span{font-size:13px;color:var(--b-quiet);font-variant-numeric:tabular-nums;background:#f3f4ef;border-radius:20px;min-width:22px;text-align:center;padding:3px 6px}
+body[data-workbench] .b-entry .b-visit{line-height:1.35;min-height:44px;height:auto;white-space:normal;padding-block:9px;font-size:15px}
+body[data-workbench] .b-entry .b-visit svg{flex:none}
+body[data-workbench] .b-entry:last-child{border:0;padding-bottom:4px}
+body[data-workbench] .br-proposal p{line-height:1.5;font-size:15px}
+body[data-workbench] .br-proposal .br-impact{color:#4d5148;font-size:14px;margin-top:10px}
+body[data-workbench] .br-proposal .b-reason{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;border-left:2px solid #c4c5bd;padding-left:11px}
+body[data-workbench] .br-actions{justify-content:flex-start;padding-top:18px;border-top:1px solid var(--line);gap:8px}
+@media(max-width:480px){
+ body[data-workbench] #dialogContent{padding:18px}
+ body[data-workbench] .b-statement{padding:15px 16px}
+ body[data-workbench] .b-statement p{font-size:18px}
+ body[data-workbench] .br-trace summary{font-size:13px}
+ body[data-workbench] .b-legend .br-preview{font-size:13px}
+ body[data-workbench] .b-legend .br-example{font-size:11px;padding:5px 7px}
+}
+
+
+
+/* Scenario controls and the source panel are shared across experiments. */
+body[data-workbench] .rl-source{display:inline-flex;align-items:center;gap:7px;padding:0 9px;border-radius:10px;min-height:40px;font-size:14px;font-weight:610;color:#284f68}
+body[data-workbench] .rl-source svg{flex:none}
+body[data-workbench] .stage #safety{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;text-align:left}
+body[data-workbench] #safety:has(.bt-source){display:block}
+body[data-workbench] #safety .rl-limit{max-width:25ch;font-size:12px;line-height:1.35}
+body[data-workbench] .rl-inquiry .disclose{font-size:13px;color:var(--b-quiet)}
+body[data-workbench] .rl-inquiry p{font-size:15px;line-height:1.48;text-wrap:pretty}
+body[data-workbench] .rl-inquiry small{display:block;color:var(--quiet);font-size:13px}
+body[data-workbench] .rl-inquiry article{padding-block:9px;border-bottom:1px solid var(--line)}
+body[data-workbench] .rl-inquiry article p{margin-top:7px;font-size:14px}
+body[data-workbench] .rl-inquiry article a{line-height:1.5}
+body[data-workbench] .rl-sources .b-link{font-size:14px;white-space:normal;text-align:left;line-height:1.3}
+body[data-workbench] .b-details summary{cursor:pointer}
+body[data-workbench] .rl-feedback:empty{display:none}
+body[data-workbench] .rl-feedback{margin:0 auto 4px;padding:12px 16px;border:1px solid #2221;background:#ffffffb8;border-radius:14px;width:90%;font-size:14px;line-height:1.4}
+body[data-workbench] .rl-feedback p{font-size:14px;line-height:1.4;margin:4px 0 0}
+body[data-workbench] .rl-feedback .stat{font-size:13px}
+body[data-workbench] .rl-feedback .finding{font-size:15px;font-weight:630}
+body[data-workbench] .stage:has(.rl-feedback:not(:empty)) #demo{padding-block:9px}
+body[data-workbench] .rl-email{padding:clamp(18px,2.2vw,30px)}
+.rl-email .rl-art{background:var(--src) left 80% / 200% auto no-repeat #b54c27;border-radius:14px;min-height:170px;display:flex;align-items:flex-start;justify-content:flex-start;padding:18px;color:#fffce6;position:relative;overflow:hidden}
+.rl-email .rl-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#531405a8,transparent 72%)}
+.rl-email .rl-art span{position:relative;font:400 48px/.96 Instrument,Georgia,serif;letter-spacing:-.045em}
+.rl-email h2{font-size:clamp(23px,2.05vw,32px);margin-block:12px 7px;letter-spacing:-.04em}
+.rl-email .rl-line,.rl-actions,.rl-alert{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rl-email .rl-line{margin-top:15px;font-size:13px;color:#50544f}
+.rl-line strong{font-weight:610;color:#6d4218;background:#fcf0da;border-radius:28px;padding:5px 10px}
+.rl-line .ready{background:#e3f3dc;color:#225b32}
+.rl-email p{font-size:15px;line-height:1.45}
+.rl-email .rl-clock{margin-top:8px;color:#873819}
+.rl-email .rl-actions{justify-content:flex-end;margin-top:20px}
+.rl-actions:empty{display:none}
+.rl-alert{margin-top:12px;padding:8px;border-radius:15px;background:#f2f2ec}
+.rl-alert span{font-size:14px;margin-left:6px;font-weight:590;margin-right:auto}
+.rl-alert button[aria-label]{padding:0;min-width:40px}
+body[data-workbench] #demo .pgMock,body[data-workbench] #demo .swMock{max-width:100%}
+body[data-workbench] .rl-feedback .pgTrail{overflow-wrap:anywhere}
+body[data-workbench] #cases button{flex-shrink:0}
+body[data-workbench] .stage{min-width:0}
+@media(min-width:821px){
+ body[data-workbench]:not([data-lab=button]) #cases{justify-content:flex-start;gap:clamp(20px,4vw,70px)}
+ body[data-workbench]:not([data-lab=button]) #demo{padding-inline:3%}
+ body[data-workbench]:not([data-lab=button]) .rl-feedback{width:94%}
+}
+@media(max-width:820px){
+ body[data-workbench] #safety .rl-limit{max-width:100%}
+ body[data-workbench] .rl-feedback{width:100%;padding:10px 12px}
+ body[data-workbench] .stage #safety{justify-content:center}
+ body[data-workbench] .stage #safety .rl-limit{text-align:center}
+ body[data-workbench] #test .b-context{margin-bottom:7px}
+ .rl-email .rl-art{min-height:132px}
+ .rl-email .rl-art span{font-size:39px}
+ .rl-email .rl-line{font-size:12px}
+}
+@media(max-width:410px){
+ body[data-workbench] .inline button{font-size:12px;white-space:normal;line-height:1.25;min-height:44px;padding-inline:5px}
+ body[data-workbench] #demo .pgMock,body[data-workbench] #demo .swMock,body[data-workbench] #demo .rl-email{padding:14px}
+ body[data-workbench] .pgMock .pgActions{flex-wrap:wrap}
+}
+
+.rl-email .rl-art.rl-removed{filter:grayscale(1);opacity:.3}
+body[data-workbench] .rl-feedback .stat{color:#393c36}
+body[data-workbench] .rl-sources p{margin-bottom:8px}
+body[data-workbench] .rl-sources .b-link{height:auto;min-height:44px}
+@media(max-width:420px){
+ body[data-workbench] .rl-email .rl-actions button{font-size:13px;padding-inline:12px}
+ body[data-workbench] .rl-alert button{padding-inline:10px}
+ body[data-workbench] .rl-alert button[aria-label]{padding-inline:0}
+}
+body[data-workbench] .bt-checks dt{font-size:15px;line-height:1.38;font-weight:590;margin-top:13px}
+body[data-workbench] .bt-checks dd{font-size:14px;line-height:1.45;margin:5px 0}
+body[data-workbench] .bt-checks h3{line-height:1.26}
+/* LAB:styles */
 </style>
 </head>
 <body>
 <header>
   <div class="identity"><svg viewBox="0 0 32 32" width="29" height="29" id="symbol" aria-hidden="true"></svg>Remix <span>Rule Lab</span></div>
-  <div class="path"><span>/</span> Postpetal</div><div class="picker"><span>/</span><label><select id="component" aria-label="Component"></select><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></label></div>
+  <div class="path"><span>/</span> Postpetal</div><div class="picker"><span>/</span><label><select id="component" aria-label="Experiment"></select><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></label></div>
   <div class="tools">
-    <button data-do="source" class="source" aria-label="See starting rule and example" title="Starting rule"><i data-i="code"></i><span>Starting rule</span></button>
+    <button data-do="source" class="source" aria-label="View evidence" title="Evidence"><i data-i="book"></i><span>Evidence</span></button>
     <button data-do="summary" class="dark"><i data-i="book"></i>Your rule <span id="progress"></span></button>
   </div>
 </header>
-<main>
+<main id="standardLab">
   <h1></h1>
   <p class="lede"></p>
-  <nav aria-label="Test cases" id="cases"></nav>
+  <div class="scenarios"><span class="scTitle">Scenarios</span><nav aria-label="Scenarios" id="cases"></nav>
+  <div id="b-mobile"></div></div>
   <div class="workspace">
     <section class="stage" aria-label="Interactive Postpetal preview">
-      <div class="stagebar"><span><i data-i="cursor"></i>Interactive preview</span><button data-do="replay" title="Restart this preview"><i data-i="reset"></i>Replay</button></div>
+      <div class="stagebar"><span><i data-i="cursor"></i><span id="stageLabel">Interactive preview</span></span><button data-do="replay" title="Restart this preview"><i data-i="reset"></i>Replay</button></div>
       <div id="demo"></div>
+      <div class="rl-feedback" id="rl-feedback" aria-live="polite"></div>
       <div id="safety">Fictional campaigns. Nothing will be sent.</div>
     </section>
     <aside aria-label="Experiment controls">
@@ -618,21 +989,49 @@ const icon=(name,w=17)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fil
 $('#symbol').innerHTML=Array.from({length:12},(_,j)=>`<rect x="14" width="4" height="13" rx=".5" fill="currentColor" transform="rotate(${30*j} 16 16)"/>`).join('');
 document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
 const buttonCases=[
-  {name:'Compare posts',title:'Should either post stand out?',context:'The owner needs to pick one post. Both fit the brief, and the team has no favorite.',label:'Which buttons get the brand color?',options:['A only','B only','Neither','Both'],
-   reasons:['A looks like a recommendation. Move the highlight to B and watch which post catches your eye first.','B now looks like the team’s pick. The code gives these two versions the same verdict.','Both options have equal weight. The rule allows zero primary buttons. Is it still obvious how to choose?','Both options have equal weight, but the code flags the second one. Does the extra color help here?'],
-   rules:['Give the first choice the brand color even when both options are equally valid.','Give the second choice the brand color even when both options are equally valid.','When the choices are equally valid, give them matching neutral buttons.','Allow two brand buttons for equally valid choices to give them equal weight.']},
-  {name:'One approval',title:'Does approval need a push?',context:'The owner can approve the post for Friday or send it back to the team. Either choice ends this review.',label:'Which action stands out?',options:['Approve','Neither','Both'],
-   reasons:['The highlight makes the quickest path obvious. It can also make a request for changes feel less welcome.','Both actions stay available. Without the color cue, how quickly can you find the way to approve?','Two bright buttons draw attention to the decision as a whole. The file check still objects.'],
-   rules:['For a routine post, highlight approval and keep the option to request changes visible.','Give approval and requesting changes equal weight with neutral buttons.','Use two brand buttons when approval and requesting changes are equally important.']},
-  {name:'Review queue',title:'What if the button repeats?',context:'One template draws every row in this queue. The owner can start with any post.',label:'Where does the brand color go?',options:['Every row','First row','Nowhere'],extra:'Posts waiting for review',choices:['1 post','6 posts'],
-   rules:['Give every row a brand button, even when several appear together.','Highlight only the first item in a queue. Leave the other actions quiet.','Use quiet buttons for repeated row actions. Keep the brand color for a single shared action.']},
-  {name:'Onboarding',title:'What counts as a screen?',context:'Imagine four steps sharing one file. Try Continue, then change the file layout. Watch the warning count.',label:'How are the steps coded?',options:['One file','Four files'],
-   reasons:['The check counts all four buttons together. Only one can appear at a time. Would you accept this implementation?','The warnings disappeared. The user sees exactly the same steps. Is splitting the code worth it?'],
-   rules:['Count visible actions per step. Mutually exclusive steps can share a file.','Keep each step in its own file so that the file check can evaluate it separately.']},
-  {name:'Email send',title:'Is a clear next step enough?',context:'Approving this email schedules it for the whole list. The owner needs to know who will receive it before committing.',label:'What should the button do?',options:['Approve','Schedule','Review first'],extra:'Mailing list size',choices:['48 people','4,800 people'],
-   reasons:['The color points to the action. The label leaves its consequence to the surrounding text.','The label says what will happen, but a single tap still schedules the whole send.','A second step gives the owner one more look at the audience and time. Is the extra tap worth it?'],
-   rules:['Allow a single “Approve” action to schedule the email if the details are visible.','Name the consequence directly. Use “Schedule email” in a single step.','Show the audience and time again before the owner confirms the send.']}
+ {name:'Compare posts',title:'Should either post stand out?',
+  context:'Both posts fit the brief. Move the highlight. Does one look like the studio’s recommendation?',
+  label:'Which buttons should be primary?',options:['A only','B only','Neither','Both'],
+  rules:["Highlight “Choose A” when comparing these two posts. A may look recommended even though both posts fit the brief.",
+    "Highlight “Choose B” when comparing these two posts. B may look recommended even though both posts fit the brief.",
+    "When both posts fit the brief equally well, keep both buttons neutral so neither post looks recommended.",
+    "When both posts fit the brief, highlight both choices equally. The owner still picks just one post for approval."],
+  evidence:'A single highlight fits the current rule. Here it could suggest a preference the team never expressed. Try swapping the highlight without changing the posters.',
+  icon:'M3 5h7v14H3zM14 5h7v14h-7z'},
+ {name:'Post approval',title:'Should approval stand out?',
+  context:'The owner can approve this post or request changes. Try both actions. Are they equally easy to find?',
+  label:'Which action should stand out?',options:['Approve','Neither','Both','Changes'],
+  rules:["When a post is ready for approval, highlight “Approve post”. Keep “Request changes” easy to find.",
+    "When approval and revision are equally valid, keep both buttons neutral so the reviewer can decide freely.",
+    "When approval and revision carry equal weight, highlight both actions. Use one primary button when only one outcome is recommended.",
+    "During post review, highlight “Request changes”. This makes revision look like the preferred outcome."],
+  evidence:'Highlighting approval can reduce effort on routine reviews. The same emphasis can imply that requesting a revision is discouraged. Try both actions in the preview.',
+  icon:'M4 4h16v16H4zM8 12l3 3 5-6'},
+ {name:'Review queue',title:'What if every row stands out?',
+  context:'The owner can start anywhere. Try one post, then six. You can save a different rule for each.',
+  label:'Which review buttons should be primary?',options:['Every row','First row','None'],extra:'Queue size',choices:['1 post','6 posts'],
+  rules:["When six posts are ready, highlight “Review” on every row. Each post can be reviewed independently.",
+    "When six posts are ready, highlight “Review” only on the first row. This suggests an order even though the owner can start anywhere.",
+    "When the owner can review six posts in any order, keep every “Review” button neutral."],
+  evidence:'One button in a template can appear six times on screen. A file check can miss a real conflict. Test the rendered queue at more than one size.',
+  icon:'M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10'},
+ {name:'Onboarding',title:'Which steps need a primary button?',
+  context:'Try all four setup steps. Should the highlight guide the owner through setup or call attention to the final commitment?',
+  label:'When should the next button stand out?',options:['One file','Four files'],choices:['Final step only','Every step'],
+  rules:["During setup, keep navigation neutral. Highlight “Start two tasks” on the last screen because it starts work on the post and email.",
+    "Highlight the action that advances each setup screen. Only one screen is visible at a time."],
+  evidence:'In this simulation, four setup buttons share a file. The checker flags three extra instances even though they appear on different steps. Splitting this example into four files changes the check without changing the interface.',
+  icon:'M3 6h18M3 12h12M3 18h7m6-3 3 3 3-3'},
+ {name:'Email send',title:'When should Send stand out?',
+  context:'Try sending a workshop invitation to 48 people, then 4,800. You can save a different treatment for each.',
+  label:'How should the owner schedule the email?',options:['Approve','Schedule','Review first'],extra:'Audience',choices:['48 people','4,800 people'],
+  rules:["highlight “Approve”. Choosing it schedules the email immediately, which the label may not make clear.",
+    "highlight “Schedule email” so the owner can see what a click will do.",
+    "keep “Review details” neutral. Highlight “Schedule email” only after showing the audience and send time."],
+  evidence:'All three treatments fit the original limit. The question is whether the emphasis falls on the right step. Try the review screen, then go back without scheduling.',
+  icon:'M3 5h18v14H3zM3 6l9 7 9-7'},
 ];
+
 const steps=[
   ['What we know so far','Odd Cup Studio offers beginner pottery classes on Fridays.','Continue'],
   ['Connect your accounts','Instagram is connected. The studio can now review posts before they go live.','Your brand'],
@@ -648,7 +1047,7 @@ function loadComponent(id){
   if(lab)session.set(lab.id,{picks,custom,notes,edits,current,persistent});
   lab=labs.get(id)||labs.values().next().value;
   cases=lab.cases;
-  key='remix:postpetal:public:'+lab.id+':lab:1';
+  key='remix:postpetal:public:'+(lab.storageId||lab.id)+':lab:'+(lab.revision||1);
   const prior=session.get(lab.id);
   let saved={};persistent=prior?.persistent??true;
   if(!prior)try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{persistent=false}
@@ -658,11 +1057,20 @@ function loadComponent(id){
   edits=prior?.edits??cases.map((c,i)=>({option:picks[i]?.option??0,extra:picks[i]?.extra??1}));
   document.body.dataset.lab=lab.id;
   $('#component').value=lab.id;
+  document.body.toggleAttribute('data-workbench',inExperiment());
+  if(prior||document.documentElement.scrollTop>0)window.scrollTo({top:0,behavior:'instant'});
+  $('#rl-feedback').innerHTML='';
+  const stage=$('#standardLab .stage'),controlsPanel=$('#standardLab aside');
+  if(inExperiment())stage.before(controlsPanel);else stage.after(controlsPanel);
+  $('.tools [data-do=summary]').removeAttribute('aria-label');
+  $('#cases').setAttribute('aria-label','Scenarios');
+  $('#safety').textContent=inExperiment()?'Try the buttons here. Only “Add to rule” saves a decision.':'Fictional campaigns. Nothing will be sent.';
   document.title='Remix Rule Lab · Postpetal '+lab.name;
   $('h1').textContent=lab.heading;
   $('.lede').textContent=lab.intro;
   clearTimeout(toastTimer);$('#toast').className='';
   if(dialog.open)dialog.close();
+  if(lab.guided){lab.guided();return}
   const first=cases.findIndex((_,i)=>!picks[i]);
   move(prior?.current??(first<0?0:first));
 }
@@ -671,15 +1079,17 @@ let current=0,option=0,extra=1,step=0,outcome='',noteOpen=false,confirmEmail=fal
 const announce=s=>$('#sr').textContent=s;
 function notify(s){clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').className='active';announce(s);toastTimer=setTimeout(()=>$('#toast').className='',2100)}
 function navigation(){
+  if(inExperiment())return ruleWorkbench.navigation();
   $('#progress').textContent=Object.keys(picks).length+'/'+cases.length;
   $('#cases').innerHTML=cases.map((c,i)=>`<button data-case="${i}" ${picks[i]?'class="done"':''} ${current===i?'aria-current="step"':''}><span class="num">${picks[i]?icon('tick',14):i+1}</span>${c.name}${picks[i]?'<span class="sr">, kept</span>':''}</button>`).join('');
-  const active=$('[aria-current]'),nav=$('#cases');
+  const active=$('#cases [aria-current]'),nav=$('#cases');
   if(active.offsetLeft+active.offsetWidth-nav.scrollLeft>nav.getBoundingClientRect().right-4||active.offsetLeft-nav.scrollLeft<nav.offsetLeft)nav.scrollLeft=active.offsetLeft-nav.offsetLeft-14;
 }
 function fields(label,options,val,key){
   return `<fieldset><legend>${label}</legend><div class="inline">${options.map((o,j)=>`<button data-${key}="${j}" aria-pressed="${j===val}">${o}</button>`).join('')}</div></fieldset>`;
 }
 function controls(){
+  if(inExperiment())return ruleWorkbench.controls();
   const c=cases[current];
   $('#test').innerHTML=`<h2>${c.title}</h2><p>${c.context}</p>${fields(c.label,c.options,option,'option')}${c.extra?fields(c.extra,c.choices,extra,'extra'):''}`;
   $('#decision').innerHTML=`<button id="note" aria-expanded="${noteOpen}" data-do="note">${icon('edit',16)}${noteOpen?'Hide note':notes[current]?'Edit your note':'Add your reasoning'}</button>${noteOpen?`<textarea rows="2" id="thought" aria-label="Your reasoning" placeholder="What would you tell the team?">${esc(notes[current])}</textarea>`:''}<button class="dark" data-do="keep">${picks[current]?'Update my choice':'Keep this version'}${icon('next',18)}</button>`;
@@ -687,13 +1097,16 @@ function controls(){
 function btn(v,label,action,suffix=''){
   return `<button class="pp pp-${v}" data-mock="${action}">${label}${suffix?icon(suffix):''}</button>`;
 }
-const tag=(v,label)=>`<Button tone="${v}">${label}</Button>`;
+const tag=(v,label)=>`<Button variant="${v}">${label}</Button>`;
 const thumb=i=>`<div class="thumb photo${i%3}" aria-hidden="true"></div>`;
 const hero=(i,title,body)=>`<div class="hero">${thumb(i)}<div><h2>${title}</h2><p>${body}</p></div></div>`;
 function renderScene(){
   const result=lab.render({i:current,scene,option,extra,c:cases[current]});
   $('#demo').innerHTML=result.preview;
-  $('#results').innerHTML=result.feedback;
+  if(inExperiment()){
+    $('#rl-feedback').innerHTML=result.feedback;
+    ruleWorkbench.update();
+  }else $('#results').innerHTML=result.feedback;
 }
 function preview(){
   if(lab.render)return renderScene();
@@ -703,33 +1116,29 @@ function preview(){
     const first=['brand','white','white','brand'][option],second=['white','brand','white','brand'][option];
     body=`<h2>Pick a post for Friday</h2><div class="pair">${[first,second].map((v,i)=>`<div><div class="poster photo${i}"><small>Odd Cup Studio</small><div class="type">${i?'An hour<br><em>of clay.</em>':'Beautiful<br><em>mistakes.</em>'}</div><small>Friday · 6 pm</small></div>${row(v,'Choose '+(i?'B':'A'),'pick'+i)}</div>`).join('')}</div>`;
   }else if(current===1){
-    body=hero(0,'Friday workshop','Instagram · Friday at 9 am<br>“Beautiful mistakes. Make your first mug tonight at six.”')+`<div class="actions">${row(option===1?'white':'brand','Approve post','approve','tick')}${row(option===2?'brand':'white','Request changes','changes')}</div>`;
+    body=hero(0,'Friday workshop','Instagram · Friday at 9 am<br>“Beautiful mistakes. Make your first mug tonight at six.”')+`<div class="actions">${row(option===0||option===2?'brand':'white','Approve post','approve','tick')}${row(option===2||option===3?'brand':'white','Request changes','changes')}</div>`;
   }else if(current===2){
     const v=option===2?'soft':'brand';
     tags=[option===1?tag('brand','Review')+'\n{rest.map(post => '+tag('soft','Review')+')}':'{posts.map(post => '+tag(v,'Review')+')}'];
     body=`<h2>Ready for review</h2>${posts.slice(0,extra?6:1).map((name,i)=>`<div class="row">${thumb(i)}<div><strong>${name}</strong><small>${i%2?'Facebook':'Instagram'}</small></div>${btn(option===1&&i?'soft':v,'Review','review'+i)}</div>`).join('')}`;
   }else if(current===3){
-    tags=steps.map(s=>tag('brand',s[2]));
+    tags=steps.map((s,j)=>tag(extra||j===steps.length-1?'brand':'white',s[2]));
     const [title,desc,call]=steps[step];
-    body=`<div class="onboardbar" aria-label="Step ${step+1} of 4">${steps.map((_,j)=>`<span class="${step>=j?'on':''}"></span>`).join('')}</div>${hero(step,title,desc)}<div class="actions">${step?btn('soft','Back','prev'):''}${btn('brand',call,'next','next')}</div>`;
+    body=`<div class="onboardbar" aria-label="Step ${step+1} of 4">${steps.map((_,j)=>`<span class="${step>=j?'on':''}"></span>`).join('')}</div>${hero(step,title,desc)}<div class="actions">${step?btn('soft','Back','prev'):''}${btn(extra||step===steps.length-1?'brand':'white',call,'next','next')}</div>`;
   }else {
     const audience=extra?'4,800':'48';
     const label=['Approve','Schedule email','Review details'][option];
-    body=hero(2,'Glaze night is back',`Friday at 9 am<br>To all ${audience} subscribers`)+`<div class="actions">${row('white','Edit draft','edit')}${row('brand',label,option===2?'confirm':'schedule')}</div>`;
+    body=hero(2,'Glaze night is back',`Friday at 9 am<br>To all ${audience} subscribers`)+`<div class="actions">${row('white','Edit draft','edit')}${row(option===2?'white':'brand',label,option===2?'confirm':'schedule')}</div>`;
     if(confirmEmail){body=`<h2>Schedule this email?</h2><p>“Glaze night is back” will go to all ${audience} subscribers on Friday at 9 am.</p><br><div class="actions">${btn('white','Back','cancel')}${btn('brand','Schedule email','schedule')}</div>`;tags=[tag('white','Back'),tag('brand','Schedule email')]}
   }
   fixture=(current===3&&option)?tags:[tags.join('\n')];
   const content=outcome?outcome:body;
   $('#demo').innerHTML=`<div class="mock${current===2&&!outcome?' queue':''}"><div class="mheader"><div class="wordmark" role="img" aria-label="Postpetal"><svg viewBox="0 0 36 32" width="20" height="18" fill="currentColor" aria-hidden="true"><path d="M17 30C5 30 1 23 1 11C12 11 17 19 17 30ZM19 30C19 19 24 11 35 11C35 23 30 30 19 30ZM18 20C11 13 12 6 18 0C24 6 25 13 18 20Z"/></svg>Postpetal</div><span>${current===3?'Step '+(step+1)+' of 4':'Odd Cup Studio'}</span></div>${content}</div>`;
   if(!outcome)counter=document.querySelectorAll('#demo .pp-brand').length;
-  results();
+  ruleWorkbench.update();
 }
-const warnings=()=>fixture.reduce((n,f)=>n+Math.max(0,(f.match(/<Button tone="brand"/g)||[]).length-1),0);
-function results(){
-  const count=warnings();
-  const reason=current===2?(option===2?'No row asks for special attention. Can you spot the way into a review?':option===1?(extra?'Only the first row stands out. That helps if it has priority. Here the owner can start anywhere.':'Try six posts. The first row will stay highlighted even if it has no special priority.'):extra?'One line of code produces six bright buttons. The check passes even though the screen breaks the rule.':'One row fits the rule. Try six posts to see what the same code produces.'):cases[current].reasons[option];
-  $('#results').innerHTML=`${outcome?'<p style="margin:0 0 6px"><strong>Before your click</strong></p>':''}<div class="stat">Visible primary buttons <b class="${counter>1?'warn':''}">${counter} ${counter===1?'button':'buttons'}</b></div><div class="stat"><button class="explain" data-do="source">File check ${icon('code',15)}</button><b class="${count?'warn':'pass'}">${icon(count?'warn':'tick',16)}${count?count+' warning'+(count===1?'':'s'):'Passes'}</b></div><p>${reason}</p>`;
-}
+const warnings=()=>fixture.reduce((n,f)=>n+Math.max(0,(f.match(/<Button variant="brand"/g)||[]).length-1),0);
+
 function resetDemo(){scene=lab.start?.(current,option,extra)??{};step=0;outcome='';confirmEmail=false;preview()}
 function mock(action){
   if(lab.act){
@@ -737,7 +1146,7 @@ function mock(action){
     preview();
     const next=Array.from(document.querySelectorAll('#demo [data-mock]')).find(el=>el.dataset.mock===action)||$('#demo [data-mock="menu'+action.at(-1)+'"]')||$('#demo [data-mock]');
     next?.focus({preventScroll:true});
-    announce($('#results').innerText);
+    announce($('#rl-feedback').innerText||$('#results').innerText);
     return;
   }
   let title='',desc='',picture=0;
@@ -757,7 +1166,9 @@ function mock(action){
   outcome=title?hero(picture,title,desc)+btn('soft',current===2?'Back to queue':'Try again','again','back'):'';
   if(action==='again'){confirmEmail=false;step=0}
   preview();
-  const dest=(confirmEmail?$('#demo .pp'):$('#demo .pp-brand'))||$('#demo .pp');
+  const firstAction=$('#demo [data-mock]');
+  const dest=action==='next'||action==='prev'?($('#demo [data-mock=next]')||firstAction)
+    :confirmEmail?firstAction:($('#demo .pp-brand')||firstAction);
   dest?.focus({preventScroll:true});
   announce($('#demo').innerText);
 }
@@ -768,58 +1179,15 @@ function panel(title,content){
   dialog.scrollTop=0;
   $('.close').focus({preventScroll:true});
 }
-function source(){
-  if(lab.source)return lab.source(current);
-  const files=fixture.map((f,i)=>'// '+(fixture.length===1?['Compare','Approve','Queue','Onboarding','Email'][current]:'Step'+(i+1))+'.jsx\n'+f).join('\n\n');
-  panel('The starting Button rule',`<p>Postpetal uses peach to draw attention to a single action. Leave all the buttons neutral when none deserves emphasis.</p>
-  <h3>Try a file check</h3>
-  <p>This demo counts highlighted buttons in each example file. Each one after the first produces a warning. The check can’t see which buttons render together.</p>
-  <h3>${cases[current].name} · ${warnings()===0?'Passes':warnings()+' extra tag'+(warnings()>1?'s':'')}</h3>
-  <pre>${esc(files)}</pre>
-  <p>${current===3?'Compare a single file containing all four steps with separate files for each step. Count the primary actions you can see in both versions.':'Compare the file check with the buttons you see on screen.'}</p>
-  <p class="disclose">Postpetal is fictional. This simulation checks only the snippets shown here.</p>`);
-}
-function guidance(){
-  if(lab.guidance)return lab.guidance(picks);
-  const entries=Object.entries(picks);
-  const summary=[];
-  const exceptions=entries.filter(([i,p])=>i==='0'&&p.option===3||i==='1'&&p.option===2||i==='2'&&p.option===0&&p.extra);
-  const opening=exceptions.length?'Use at most one brand button per screen by default. Allow the exceptions below.':'Highlight at most one action on each screen.';
-  for(const [i,p] of entries){
-    const c=cases[i];
-    const scope=i==='4'?(p.extra?'For 4,800 recipients':'For 48 recipients'):i==='2'&&!p.extra?'For a single row':'';
-    let text=c.rules[p.option];
-    if(i==='2'&&!p.extra)text=p.option===2?'Use a quiet review button.':'Highlight the review action.';
-    summary.push((scope?scope+', '+text[0].toLowerCase()+text.slice(1):text)+(p.note?' '+p.note:''));
-  }
-  return [opening,...summary].join('\n\n');
-}
-function changes(){
-  if(lab.changes)return lab.changes(picks);
-  const diff=[];
-  if (picks[0]?.option===3||picks[1]?.option===2)diff.push('You kept two highlighted actions together. That’s an exception to the original limit.');
-  if (picks[2]?.option===0&&picks[2].extra)diff.push('The queue breaks the screen limit even though the file check passes.');
-  if (picks[3]?.option===0)diff.push('You kept four steps in one file. The screen follows the rule, but the file check still warns three times.');
-  if (!diff.length&&picks[0]?.option===2)diff.push('Your rule goes further. It calls for zero highlights when a single highlight could suggest a favorite.');
-  if (!diff.length&&picks[4]?.option===2)diff.push('The starting rule covers emphasis. You also require a chance to confirm the audience.');
-  if (!diff.length)diff.push('Your choices fit the original limit. The examples explain how to apply it.');
-  return diff.join(' ');
-}
-function questions(){
-  if(lab.questions)return lab.questions(picks);
-  if(picks[2]?.option===0&&picks[2]?.extra)return 'You allowed six bright actions in one queue. Would that still work with twenty?';
-  if(picks[0]?.option<2)return 'You gave one of two equally valid choices more emphasis. What would justify recommending that option?';
-  if(picks[0]?.option===3||picks[1]?.option===2)return 'You allowed a pair of brand buttons. What makes that different from a row of equally important actions?';
-  if(picks[2]?.option===1&&picks[2].extra)return 'You emphasized the first row. What should give an item priority?';
-  if(picks[3]?.option===0)return 'You accepted multiple steps per file. A code check alone can’t verify that those steps never overlap.';
-  if(picks[3]?.option===1)return 'You split the files. How would you catch two components that each render one primary button on the same screen?';
-  if(picks[4])return 'Would you keep the same confirmation step for a different audience size?';
-  return 'What would make you change this rule? Try the review queue with six posts.';
-}
+function source(){return inExperiment()?showLibrary():lab.source(current)}
+function guidance(){return inExperiment()?ruleWorkbench.guidance():lab.guidance(picks)}
+function changes(){return lab.changes(picks)}
+function questions(){return lab.questions(picks)}
 function summary(){
+  if(inExperiment())return ruleWorkbench.summary();
   let n=Object.keys(picks).length;
   if(!n){panel('Your '+lab.name+' rule',`<p>Try a few treatments and choose “Keep this version” for the one you’d ship. You’ll get editable guidance based on your decisions.</p><h3>Start with the current rule</h3><p>${esc(lab.baseRule)}</p><br><button class="dark wide" data-do="close">Try ${cases[current].name} ${icon('next')}</button>`);return}
-  panel('Your '+lab.name+' rule',`<p>${n} of ${cases.length} decisions kept. ${persistent?'Saved in this browser only.':'Available until you close this tab.'} This simulation has no connection to a live product.</p>
+  panel('Your '+lab.name+' rule',`<p>${n} of ${cases.length} decisions kept. ${persistent?'Saved in this browser only.':'Available until you close this tab.'} Postpetal stays unchanged.</p>
   <h3><label for="draft">${custom===null?'Draft from your decisions':'Your edited draft'}</label></h3>
   <textarea id="draft" rows="${Math.min(9,n*2+2)}" spellcheck="true">${esc(custom??guidance())}</textarea>
   <div class="bar"><button class="dark" data-do="copy">${icon('copy')}Copy rule</button><button data-do="rebuild">Use latest choices</button></div>
@@ -830,21 +1198,29 @@ function summary(){
 }
 function move(i,focus=false){
   current=i;({option,extra}=edits[i]);noteOpen=!!notes[i];
+  $('#stageLabel').textContent=ruleWorkbench.isTask()?'Interactive simulation':'Interactive preview';
   navigation();controls();resetDemo();
-  if(focus){$('[aria-current]').focus({preventScroll:true});if($('#cases').getBoundingClientRect().top<0)$('#cases').scrollIntoView({block:'start'});announce(cases[i].title)}
+  if(inExperiment()){if(focus)ruleWorkbench.focusCase();return}
+  if(focus){$('#cases [aria-current]').focus({preventScroll:true});if($('#cases').getBoundingClientRect().top<0)$('#cases').scrollIntoView({block:'start'});announce(cases[i].title)}
 }
 function choose(key,i){
+  if(inExperiment()&&key==='extra'&&cases[current].extra){ruleWorkbench.switchSize(i);return}
   const keepStep=lab.render?(lab.retain?.(current,key,option,i)??false):current===3&&!outcome;
   edits[current][key]=i;({option,extra}=edits[current]);
   document.querySelectorAll('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset[key]===i)));
   if(keepStep)preview();else resetDemo();
+  if(inExperiment()){
+    ruleWorkbench.onChoice();
+    return;
+  }
   if(matchMedia('(max-width:820px)').matches){
     const bounds=$('#demo').getBoundingClientRect(), bottom=$('#test').getBoundingClientRect().bottom;
     if(bounds.top<0||bottom>innerHeight)window.scrollBy(0,Math.max(bounds.top-10,bottom-innerHeight+12));
   }
-  announce($('#results').innerText);
+  announce($('#rl-feedback').innerText||$('#results').innerText);
 }
 function keep(){
+  if(inExperiment())return ruleWorkbench.keep();
   picks[current]={option,extra,note:notes[current].trim()};persist();
   navigation();controls();
   const next=cases.map((_,i)=>(current+i+1)%cases.length).find(i=>!picks[i]);
@@ -869,12 +1245,13 @@ const events={
   reset(){picks={};custom=null;persist();dialog.close();notes.fill('');edits.forEach(e=>{e.option=0;e.extra=1});move(0,true)}
 };
 document.addEventListener('input',e=>{
-  if(e.target.id==='thought')notes[current]=e.target.value;
-  if(e.target.id==='draft'){custom=e.target.value;persist();$('#draftState').textContent=persistent?'Edits saved locally. New choices won’t overwrite your text.':'Your edits will last until you close this tab.'}
+  if(e.target.id==='thought'){notes[current]=e.target.value;if(inExperiment())ruleWorkbench.pendingNote()}
+  if(e.target.id==='draft'){custom=e.target.value;persist();if(inExperiment()){$('#draftState').textContent=persistent?'Your text is saved in this browser.':'Edits will last until this tab closes.';return}$('#draftState').textContent=persistent?'Edits saved locally. New choices won’t overwrite your text.':'Your edits will last until you close this tab.'}
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
+  if(inExperiment() && d.rule!=null){ruleWorkbench.handle(d.rule,b);return}
   if(d.case!=null)move(+d.case,true);
   else if(d.go!=null){dialog.close();move(+d.go,true)}
   else if(d.extra!=null)choose('extra',+d.extra);
@@ -883,6 +1260,521 @@ document.addEventListener('click',e=>{
   else if(d.do)events[d.do]();
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+
+// A source contributes a question or comparison. The user's decision is stored separately.
+const designSources=/*LIBRARY_START*/[{"scope":"Direct","guidance":"Keep one main action on a page. A temporary task someone opens, such as a side panel, can have its own primary button. A page meant for reading may need none.","limit":"Opening a separate task explains the exception. Simply placing two actions in different cards gives little reason to emphasize both.","try":"Open an editor above a page that already has a primary action. Ask what Save affects. Close the editor and check which action stands out again.","cue":"temporarily having two primary buttons","id":"button.carbon","name":"IBM Carbon","component":"button","system":"carbon","section":"Button · Primary button and temporary flows","url":"https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Reserve primary styling for the most important action in a layout. Give three or more equally important buttons neutral backgrounds. In left-to-right layouts, place the primary action above or to the left of its peers.","limit":"The explicit neutral treatment starts at three equal choices. The guidance leaves room for judgment with two.","try":"Compare three equally valid choices with two. Keep their order fixed and remove the highlight. Ask which option, if any, looks recommended.","cue":"more than two buttons with equal priority","id":"button.fluent","name":"Microsoft Fluent 2","component":"button","system":"fluent","section":"Button · Layout","url":"https://fluent2.microsoft.design/components/web/react/core/button/usage","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Aim for one primary action per page. In a wizard, make Next primary, Back secondary and Cancel a link button.","limit":"An optional step may let someone skip work. First decide which action actually moves the task forward.","try":"Try setup before and after an optional step is complete. Ask whether the highlighted action finishes the step, skips it or commits a change.","cue":"Next button should always be","id":"button.patternfly","name":"PatternFly","component":"button","system":"patternfly","section":"Button · Usage in wizards and Primary button","url":"https://www.patternfly.org/components/button/design-guidelines/","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Aim for a single primary button on the page where feasible. Keep multiple primaries out of the same group. Place the primary at the end of the group.","limit":"The end of a horizontal group differs from Fluent’s leftmost position in a left-to-right layout. People may already rely on the order used in the rest of the product.","try":"Put the same primary button first, then last. Keep the labels, styling and task fixed. Watch for a mistaken first selection when people repeat the task.","cue":"at the end of a ButtonGroup","id":"button.primer","name":"GitHub Primer","component":"button","system":"primer","section":"Button · Primary variant and General","url":"https://primer.style/product/components/button/guidelines/","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Make the intended action stand out through size or color. Use a standard button to advance and an outline for actions that stay on the page.","limit":"This guidance describes relative emphasis. It gives no numerical limit for primary buttons. A local action can be the most important one while someone is editing.","try":"Compare saving an edit in place with continuing to the next step. Can people predict which action leaves the page and which changes just the current item?","cue":"Give an important action a distinctive style","id":"button.uswds","name":"USWDS","component":"button","system":"uswds","section":"Button · Usability guidance","url":"https://designsystem.digital.gov/components/button/","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Order related commands around the work people do. Put frequent choices near the top and divide longer menus into groups.","limit":"Frequency alone says little about the cost of a mistaken tap.","try":"Try the same task on adjacent rows. Can someone spot the right command without opening each item?","cue":"order of operations","id":"menu.carbon","name":"IBM Carbon","component":"menu","system":"carbon","section":"Menu · Ordering and grouping","url":"https://www.carbondesignsystem.com/building-blocks/core/components/menu/guidelines","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Match confirmation to the cost of recovery. Trivial deletions can be immediate. Harder recovery or bulk deletion warrants a check.","limit":"An Undo that expires or restores only part of the previous state may make recovery harder than it appears.","try":"Compare one easily replaced draft with one scheduled message. What changes if a second edit arrives before Undo?","cue":"trivial to undo deletion","id":"dialog.carbon","name":"IBM Carbon","component":"dialog","system":"carbon","section":"Common actions · Delete","url":"https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Consider frequency and how readily the action can be undone. Repeated low-risk prompts can cause confirmation fatigue.","limit":"Easy recovery depends on whether someone can find it and whether it remains available.","try":"Repeat the common action twice. On the third try, change the stakes and see whether anyone notices.","cue":"create confirmation fatigue","id":"dialog.primer","name":"GitHub Primer","component":"dialog","system":"primer","section":"ConfirmationDialog · Best practices","url":"https://primer.style/product/components/confirmation-dialog/guidelines/","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Use a clear title and buttons that tell people exactly what each choice will do. Keep the interaction compact.","limit":"A clear title cannot compensate for ambiguous actions, particularly when canceling a cancellation.","try":"Read only the action labels. Can someone tell which one leaves a scheduled message intact?","cue":"use clear header and button text","id":"dialog.uswds","name":"USWDS","component":"dialog","system":"uswds","section":"Modal · Usability guidance","url":"https://designsystem.digital.gov/components/modal/","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Use temporary feedback for noncritical updates. Put required actions on a more durable surface, such as a message bar or dialog.","limit":"A transient success message may suffice when the same action remains available elsewhere.","try":"Miss the message deliberately. Is there another way to recover without guessing where to look?","cue":"use toasts for necessary actions","id":"toast.fluent","name":"Microsoft Fluent 2","component":"toast","system":"fluent","section":"Toast · Dismissal","url":"https://fluent2.microsoft.design/components/web/react/core/toast/usage","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Primer describes how distraction, magnification or a context switch can hide a transient message or make it impossible to revisit.","limit":"The risk depends on where the information appears and what remains after dismissal.","try":"Return after an interruption and look only at the affected item. Can you tell what changed and what happens next?","cue":"toasts that automatically dismiss","id":"toast.primer","name":"GitHub Primer","component":"toast","system":"primer","section":"Accessible notifications and messages · Distractions and working memory","url":"https://primer.style/accessibility/patterns/accessible-notifications-and-messages/","reviewed":"2026-12-25"},{"scope":"Direct","guidance":"Use a toggle for one immediately applied, reversible setting that needs no confirmation.","limit":"Turning off a setting cannot retract work that already happened.","try":"After a post goes live, switch off automatic publishing and check which posts still change.","cue":"change is reversible without additional confirmation","id":"switch.carbon","name":"IBM Carbon","component":"switch","system":"carbon","section":"Toggle · When to use","url":"https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Name the setting with a concise noun phrase and let the control convey its state.","limit":"A short label alone may leave the start date or affected items unclear.","try":"Compare a short setting name alone with a caption naming the first affected item.","cue":"short noun phrase for the label","id":"switch.fluent","name":"Microsoft Fluent 2","component":"switch","system":"fluent","section":"Switch · Content · Labels","url":"https://fluent2.microsoft.design/components/web/react/core/switch/usage","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"Save on activation without asking for a separate save step. Identify which setting changes.","limit":"Saving a broad preference does not settle how individual exceptions work.","try":"Stop one post while leaving the channel setting unchanged.","cue":"change should save automatically","id":"switch.patternfly","name":"PatternFly","component":"switch","system":"patternfly","section":"Switch · Usage","url":"https://www.patternfly.org/components/switch/design-guidelines/","reviewed":"2026-12-26"},{"scope":"Direct","guidance":"A switch can include a descriptive caption associated with the control.","limit":"A caption can explain the policy but cannot replace the actual status of each item.","try":"Ask which queued items will change before activating the switch. Check the caption with a screen reader.","cue":"id of the DOM node that describes the switch","id":"switch.primer","name":"GitHub Primer","component":"switch","system":"primer","section":"ToggleSwitch · With a caption","url":"https://primer.style/product/components/toggle-switch/","reviewed":"2026-12-26"},{"scope":"Adjacent","guidance":"Pagination divides content by amount. A meaningful boundary such as a subject or step is a different kind of transition.","limit":"A review queue can contain meaningful groups. Standard pagination alone cannot decide when to cross one.","try":"Finish a filtered group and compare automatic continuation with a choice to see other groups.","cue":"not split by any meaningful attribute","id":"pager.uswds","name":"USWDS","component":"pager","system":"uswds","section":"Pagination · About the pagination component","url":"https://designsystem.digital.gov/components/pagination/","reviewed":"2026-12-26"},{"scope":"Adjacent","guidance":"Show the current position and the total. The previous and next controls move one page at a time.","limit":"A valid position can still be misleading if the user expects a different set.","try":"Filter to two items. Compare a bare position with a position that names the list.","cue":"Displays the current location and the total","id":"pager.patternfly","name":"PatternFly","component":"pager","system":"patternfly","section":"Pagination · Full pagination","url":"https://www.patternfly.org/components/pagination/design-guidelines/","reviewed":"2026-12-26"},{"scope":"Adjacent","guidance":"The selected page and the total page count are separate inputs to pagination.","limit":"The host application still determines which items belong to that count.","try":"Check that the count and both arrows describe the same set before and after approval.","cue":"The total number of pages.","id":"pager.primer","name":"GitHub Primer","component":"pager","system":"primer","section":"Pagination · Props","url":"https://primer.style/product/components/pagination/","reviewed":"2026-12-26"},{"scope":"Adjacent","guidance":"The navigation variant can stop at the ends or cycle through the available pages.","limit":"Looping within one set says nothing about automatically entering a different set.","try":"At the last item, compare wrapping within the starting group with explicitly leaving it.","cue":"loop through the available pages continuously","id":"pager.carbon","name":"IBM Carbon","component":"pager","system":"carbon","section":"Pagination · Page looping","url":"https://www.carbondesignsystem.com/building-blocks/core/components/pagination/guidelines","reviewed":"2026-12-26"}]/*LIBRARY_END*/;
+const inquiries={
+ button:[
+  ['Two equally good posts need a choice. A count of primary buttons cannot tell whether the studio is endorsing one.',
+   'Fluent separates priority from visual prominence. Try moving the highlight from A to B, then removing it.',
+   'Fluent discusses three or more equal actions. Applying that reasoning to two designs is our test.','button.fluent'],
+  ['The owner can approve a post or ask for changes.',
+   'Primer discourages competing primary buttons in a group. Try neutral buttons as well as a single recommendation.',
+   'Only the team can decide whether approval is the preferred outcome.','button.primer'],
+  ['The same Review button repeats in a queue.',
+   'Carbon gives the page a main action. Change the queue from one post to six to see when repeating a primary button makes priority unclear.',
+   'The source does not decide which post should be first.','button.carbon'],
+  ['Four setup screens each have an action. Only one screen is visible at a time.',
+   'PatternFly recommends emphasizing Next in a wizard. Compare that with highlighting only the action that starts work.',
+   'The source addresses what people see. File structure is a separate implementation choice.','button.patternfly'],
+  ['An owner can schedule a message with one click.',
+   'USWDS distinguishes moving forward from acting on the page. Compare reviewing details first with a button that names the send action.',
+   'No audience threshold comes from the library. Try both list sizes.','button.uswds'],
+ ],
+ switch:[
+  ['The setting changes immediately. Does that include a post already waiting for approval?',
+   'Fluent suggests a short name. Primer shows a caption linked to the switch. Compare the two explanations before turning it on.',
+   'Neither source decides when earlier approvals expire. Here Tuesday still needs approval.','switch.fluent','switch.primer'],
+  ['The owner wants to pause Tuesday’s post without changing Thursday.',
+   'PatternFly ties a switch to one setting. Carbon puts frequent commands within reach. Compare a post menu with a visible Stop action while the switch stays on.',
+   'How often people need Stop and whether Resume requires fresh approval are product questions.','switch.patternfly','menu.carbon'],
+  ['Turning off future publishing can leave a post online.',
+   'Carbon recommends reversible settings. Return on Monday and again on Wednesday. Can the owner tell what switching off can still change?',
+   'Turning a setting off does not undo publication. Whether this calls for inline history is your decision.','switch.carbon']
+ ],
+ pager:[
+  ['The owner filtered four drafts to two social posts. Which draft should Next open?',
+   'PatternFly pairs position with a total. Compare the same arrows with a filtered count, a full count and a count that names the full list.',
+   'These references cover pages. The review tool decides which drafts belong to a list.','pager.patternfly','pager.primer'],
+  ['The last social draft is approved, but two unrelated drafts may still be waiting.',
+   'Carbon allows page looping. USWDS distinguishes page breaks from changes of subject. Compare moving on automatically with stopping to name what remains.',
+   'Crossing into another group is a product choice. Neither source requires automatic approval or navigation.','pager.carbon','pager.uswds'],
+  ['The owner wants to undo one approval after leaving the draft.',
+   'Primer flags the risk of missing a temporary message. Try the correction after the message disappears. Check whether the arrows or the task list still reach the approved draft.',
+   'The source supports a durable route. It does not choose where that route belongs.','toast.primer','pager.primer']
+ ],
+ newsletter:[
+  ['Stopping a scheduled delivery cancels its approval. Undo should reverse that exact change while the schedule is still valid.',
+   'Fluent and Primer raise the risk of relying on a brief message. Dismiss it, then try to undo the stop without finding the email again.',
+   'Reinstating an approved schedule is a product decision. The library changed how we test access to recovery.','toast.fluent','toast.primer'],
+  ['The owner intentionally paused delivery yesterday and is ready to review it today.',
+   'USWDS asks for labels that explain the consequence. Compare “Resume” with “Review email” before pressing either one.',
+   'Here a deliberate pause withdraws approval. A new approval is required in both versions.','dialog.uswds'],
+  ['Deleting an email also cancels its scheduled delivery.',
+   'Carbon and Primer weigh interruption against ease of recovery. Compare a confirmation with immediate deletion and a visible way back.',
+   'What Undo restores depends on whether the original send time is still valid. Try it after the time passes.','dialog.carbon','dialog.primer']
+ ]
+};
+const inExperiment=()=>!!inquiries[lab?.id];
+function libraryView(i){
+  const [initial,added,limit,...ids]=inquiries[lab.id][i];
+  const review=lab.id==='switch'||lab.id==='pager'||lab.id==='button'&&i<5;
+  return `<div class="rl-inquiry">${review?'<p class="disclose">This scenario came first. The library helped us review it.</p>':''}<h3>The starting question</h3><p>${esc(initial)}</p>
+    <h3>What the library added</h3><p>${esc(added)}</p>
+    <h3>What’s still your call</h3><p>${esc(limit)}</p>
+    <details class="b-details"><summary>Read the source notes (${ids.length})</summary>
+    ${ids.map(id=>{
+      const r=designSources.find(row=>row.id===id);
+      return `<article><a target="_blank" rel="noopener noreferrer" href="${esc(r.url)}">${esc(r.name)} · ${esc(r.section)} ↗</a>
+      <small>${r.scope==='Adjacent'?'Related pattern':'Component guidance'} · Reviewed ${r.reviewed}</small>
+      <p>${esc(r.guidance)}</p><p><strong>Limit</strong> ${esc(r.limit)}</p></article>`;
+    }).join('')}</details></div>`;
+}
+function showLibrary(i=current,fromDraft=false){
+  const extraInfo=lab.source&&lab.id!=='newsletter'?ruleLink('origin-'+i,'Original experiment notes'):'';
+  panel('Evidence · '+esc(cases[i].name),libraryView(i)+`<div class="bar">${fromDraft?ruleLink('generated','Back to your rule') :ruleLink('done','Back to scenario')}${extraInfo}</div>`);
+}
+function ruleLink(key,label){
+  return `<button type="button" data-rule="${key}" class="b-link">${esc(label)}${icon('next',15)}</button>`;
+}
+const ruleTypes={
+ switch:{
+  icons:['M5 6h14v12H5zM9 10v4','M6 5h12v14H6zM10 9v6M14 9v6','M4 12a8 8 0 1 0 8-8M4 4v6h6M12 8v5l3 2'],
+  principle(rows){
+    const parts=['Use a switch for one setting that takes effect immediately.'];
+    const scope=rows.find(r=>r.i===0),one=rows.find(r=>r.i===1),history=rows.filter(r=>r.i===2);
+    if(scope)parts.push(scope.p.option?'Explain which items will change before the user turns it on.':'Show the effect on each item in the list.');
+    if(one)parts.push(one.p.option?'Put individual controls beside the items they affect.':'Keep individual controls in each item’s menu.');
+    if(history.length)parts.push(history.every(r=>r.p.option)?'Show recent outcomes beside the setting.':'Keep a record of what has already happened.');
+    return parts.join(' ');
+  },
+  choose(i,o,e){
+    if(i===0)return o?
+      ['Name the first affected post beside the switch. Tuesday still needs approval. Thursday can publish automatically after review.','The caption explains the limit before the owner acts.'] :
+      ['Keep the setting label short. Show Tuesday’s pending approval and Thursday’s automatic status on the posts.','The setting changes now. The queue explains its effect on each post.'];
+    if(i===1)return [o?'Put Stop beside each post. Stopping Tuesday leaves automatic publishing on for Thursday.':'Put Stop in each post’s menu. Stopping Tuesday leaves automatic publishing on for Thursday.',
+      'A single post can be paused without changing the channel setting. Resume returns that post to review.',true];
+    return [(o?'Show activity beside the switch.':'Keep activity in a separate view.')+(e?' On Wednesday, Tuesday’s post stays online and Thursday’s needs approval.':' On Monday, switching off automatic publishing sends both posts to review.'),
+      e?'Turning off future work cannot reverse a completed publication.':'Both posts are still pending, so the setting can affect both.',!!e];
+  }
+ },
+ pager:{
+  icons:['M4 5h7v14H4zM14 5h6v14h-6z','M5 5l7 7-7 7M18 5v14','M9 4l-6 6 6 6M3 10h11a6 6 0 0 1 0 12'],
+  principle(rows){
+    const parts=['Keep Previous, Next and the position count tied to the same list.'];
+    const first=rows.find(r=>r.i===0&&r.p.extra);
+    if(first)parts.push(first.p.option===1?'Keep the filter the user chose when they opened the list.':first.p.option===2?'Name the full list when navigation goes beyond a filter.':'Use the full list even when the user starts from a filter.');
+    const end=rows.find(r=>r.i===1&&r.p.extra);
+    if(end)parts.push(end.p.option?'Ask before moving to a different group.':'After the last item, continue to the next group with work left.');
+    if(rows.some(r=>r.i===2))parts.push('Keep previous decisions reachable after the message disappears.');
+    return parts.join(' ');
+  },
+  choose(i,o,e){
+    if(i===0){
+      if(!e)return [o===2?'Label the position “Full review” while moving through all four drafts.':'With no filter, move through all four drafts in the order shown.','The starting list already includes every draft. Use Social only to test the difference.'];
+      return [o===1?'With Social only selected, Next moves from First class to Last call. The count stays at two.':o===2?'Label the count “Full review” before Next opens the newsletter outside the Social filter.':'From the filtered Social list, Next opens the newsletter. The count includes all four drafts.',
+        o===1?'The arrows follow the two items the owner chose to see.':'The arrows include items hidden by the filter, so the owner could land on an unexpected draft.',o!==1];
+    }
+    if(i===1)return !e?['After the last approval, show a recap. Nothing is waiting.','Both treatments finish here. Add two waiting drafts to test the boundary.']:
+      o?['After the last social post, show how many other drafts remain. Let the owner choose Continue review.','The owner decides when to leave the starting group.']:
+        ['After the last social approval, open the next waiting draft automatically, even in a different group.','An approval can cross a group boundary even when the arrows stay within one list.',true];
+    if(!e)return [o?'Use Previous to return to the first social draft. The two posts keep their places.':'Keep the approved post in the full list. Return to First class and undo only that approval.',
+      'A recent approval remains reachable even after the Undo message disappears.'];
+    return o?['For an earlier approval, go back to Tasks, open In progress and choose First class to undo its approval.','A previously approved item is outside the waiting list. Recovery uses a separate list.',true]:
+      ['Keep earlier approvals in the full list. Go back to First class to undo its approval without changing Last call.','The full list includes both pending and approved drafts.'];
+  }
+ },
+ newsletter:{
+  icons:['M9 5l-6 6 6 6M3 11h12a5 5 0 0 1 0 10','M4 12a8 8 0 1 0 8-8M4 4v6h6M12 8v5l3 2','M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7'],
+  principle(rows){
+    const parts=['Undo restores the state just before the last action.'];
+    if(rows.some(r=>r.i!==1&&!r.p.extra))parts.push('If that is no longer possible, recover the work for review.');
+    if(rows.some(r=>!r.i&&r.p.option))parts.push('Keep recovery available after a message disappears.');
+    if(rows.some(r=>r.i===1))parts.push('Treat resuming a pause as a separate decision.');
+    return parts.join(' ');
+  },
+  choose(i,o,e){
+    if(i===1)return [o?'Use “Review email” to reopen a paused email. Schedule it only after a new approval.':'Use “Resume” to return to review. Show that a new approval is needed before sending.',
+      'The pause was intentional. Returning later starts a review and does not reverse the original pause.',true];
+    const treatment=i===0?(o?'Keep Undo stop on the email after the message closes.':'Offer Undo stop in the message only. Closing it leaves the email paused.'):(o?'Delete immediately and keep Undo deletion available.':'Confirm deletion and explain that the delivery will be canceled.');
+    return [treatment+(e?' Using Undo restores the original approval and Thursday delivery.':' After the delivery time passes, Undo recovers the draft for review.'),
+      !e?'A missed delivery time cannot be restored. Nothing is sent automatically.':i===0&&!o?'Dismissing the only Undo control ends the option to restore the original approval.':'The original delivery is still possible, so Undo can restore it.',!e||i===0&&!o];
+  }
+ }
+};
+function describeDecision(i,p){
+  const c=cases[i],config=ruleTypes[lab.id],o=p.option;
+  const [text,reason,exception]=config.choose(i,o,p.extra);
+  const condition=lab.id==='pager'&&i===1?(p.extra?'Two more waiting':'No others waiting'):c.choices?.[p.extra];
+  return {i,p,text,reason,label:c.options[o],name:c.name+(condition?' · '+condition:''),kind:exception?'Exception':'Example'};
+}
+
+// The workbench shares the same draft, preview and persistence model across components. Trying the preview is independent of keeping a design.
+const ruleWorkbench=(()=>{
+  const isButton=()=>lab.id==='button';
+  const base='Use at most one primary button per screen.';
+  const whole=()=>Object.keys(picks).length;
+  const legacy=(i,p)=>i===3&&p&&!p.byStep;
+  const live=()=>({option,extra,note:notes[current].trim(),...(current===3?{byStep:true}:{})});
+  const same=(l,r)=>!!l&&!!r&&!legacy(current,l)&&(current===3||l.option===r.option||(isButton()&&current===2&&!extra&&l.option!==2&&r.option!==2))&&l.extra===r.extra&&(l.note||'')===(r.note||'');
+  // Earlier installs saved a single choice per scenario. Keep that shape and optionally retain the other size.
+  const split=i=>!!cases[i]?.extra;
+  const scope=(i=current,e=extra)=>lab.id+':'+i+'-'+(split(i)?e:'all');
+  const inProgress=new Map();
+  const both=i=>[picks[i],picks[i]?.other].filter(Boolean);
+  const kept=(i=current,e=extra)=>both(i).find(p=>!split(i)||p.extra===e);
+  const clean=p=>p&&({option:p.option,extra:p.extra,note:p.note||'',...(p.byStep?{byStep:true}:{})});
+  function storeChoice(p){
+    const other=split(current)?clean(kept(current,1-extra)):null;
+    if(p)picks[current]=other?{...clean(p),other}:clean(p);
+    else if(other)picks[current]=other;
+    else delete picks[current];
+  }
+  function switchSize(size){
+    if(extra===size)return;
+    inProgress.set(scope(),live());
+    const p=inProgress.get(scope(current,size))||kept(current,size);
+    extra=size;option=p?.option??option;
+    edits[current]={option,extra};notes[current]=p?.note||'';noteOpen=false;
+    controls();resetDemo();$('#test [data-extra="'+size+'"]').focus({preventScroll:true});onChoice();
+  }
+  const dirty=()=>!same(kept(),live());
+  const symbol=(d,w=18)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const contentIcon=(i,w)=>symbol(cases[i].icon||ruleTypes[lab.id].icons[i],w);
+  const plus=symbol('M4 12h16M12 4v16');
+  const undoIcon=symbol('M9 4L3 10l6 6M3 10h11a7 7 0 0 1 7 7v2',16);
+  const makeButton=(name,html,cls='')=>`<button type="button" class="${cls}" data-rule="${name}">${html}</button>`;
+  const history=new Map();
+  const isTask=()=>false;
+  const taskChecks=()=>[];
+  function scenarioChecks(rows){
+    if(isButton())return taskChecks();
+    return rows.map(({i,p,name})=>{
+      const o=p.option,e=p.extra;
+      let test;
+      if(lab.id==='switch'){
+        if(i===0)test=['Turn on automatic publishing',o?'The caption names Tuesday and Thursday. Only Thursday changes to Automatic.':'The setting stays brief. Tuesday still needs approval and Thursday changes to Automatic.'];
+        if(i===1)test=[o?'Stop Tuesday using the visible button, then resume it':'Open Tuesday’s menu, stop the post and resume it','Tuesday needs approval again. Thursday remains automatic.'];
+        if(i===2)test=[o?'Turn off publishing and read the activity below':'Turn off publishing and open View activity',e?'Tuesday is still published. Thursday needs approval.':'Both posts need approval.'];
+      }
+      if(lab.id==='pager'){
+        if(i===0)test=['Open First class and select Next',e&&o===1?'Last call opens as item 2 of 2.':'Studio letter opens as item 2 of 4.'+(o===2?' The count names the full review.':'')];
+        if(i===1)test=['Approve Last call and wait for the next view',!e?'The recap shows all four drafts reviewed.':o?'The recap offers two more drafts. Continue review opens the first one.':'Booking page opens without a second click.'];
+        if(i===2)test=[o&&e?'Find First class in Tasks under In progress and undo its approval':'Move back to First class and undo its approval','First class returns to review. Last call is still waiting for approval.'];
+      }
+      if(lab.id==='newsletter'){
+        const restored=e?'The original delivery time and approval return.':'The draft needs review. Nothing is scheduled.';
+        if(i===0)test=['Stop delivery and dismiss the message',o?'Undo stop stays available on the email. '+restored:'The email stays stopped. Replay and select Undo stop before dismissal. '+restored];
+        if(i===1)test=['Select '+(o?'Review email':'Resume'),'No delivery is scheduled until you approve it again.'];
+        if(i===2)test=[o?'Delete the email and select Undo deletion':'Cancel deletion, verify the email is still scheduled, then delete it and select Undo deletion',restored];
+      }
+      return {name,tests:[test]};
+    });
+  }
+  function checkMarkup(groups){
+    return `<details class="b-details bt-checks"><summary>How to check this rule</summary>
+      ${groups.map(g=>`<h3>${g.name}</h3><dl>${g.tests.map(([action,expected])=>`<dt>${action}</dt><dd>${expected}</dd>`).join('')}</dl>`).join('')}</details>`;
+  }
+
+  function sentence(i,p){
+    if(!isButton())return describeDecision(i,p).text;
+    if(legacy(i,p))return p.option?'Keep each step in its own file so that the file check can evaluate it separately.':'Count visible actions per step. Mutually exclusive steps can share a file.';
+    if(i===2&&!p.extra)return p.option===2?'For a single post, keep its Review button neutral.':'For a single post, highlight its Review button.';
+    const text=cases[i].rules[i===3?p.extra:p.option];
+    return i===4?`For ${p.extra?'4,800':'48'} recipients, ${text}`:text;
+  }
+  // Describe a treatment once. The preview, saved draft and clipboard use the same decision.
+  function decision(i,p){
+    if(!isButton())return describeDecision(i,p);
+    const c=cases[i],o=p.option;
+    const one=i===2&&!p.extra,queue=i===2&&!!p.extra;
+    const old=legacy(i,p);
+    const label=old?c.options[o]:one?(o===2?'Neutral':'Primary'):i===3?c.choices[p.extra]:c.options[o];
+    const name=c.name+(split(i)?' · '+c.choices[p.extra]:'');
+    // A visible button behind a modal is different from two actions the user can take.
+    const blocked=i===5&&o===2;
+    const multiple=i===0&&o===3||i===1&&o===2||queue&&o===0||i===6&&o===0;
+    const peers=i===0||queue||i===1&&(o===1||o===2);
+    const favorsPeer=i===0&&o<2||queue&&o===1;
+    const unusual=blocked||multiple||favorsPeer||i===5&&o===0;
+    const kind=old?'Implementation note':unusual?'Exception':'Example';
+    const text=sentence(i,p);
+    return {i,p,name,label,kind,text,blocked,multiple,peers,favorsPeer,old};
+  }
+  function entries(preview){
+    return cases.flatMap((c,i)=>{
+      const choices=both(i);
+      if(preview&&i===current){
+        const idx=choices.findIndex(p=>!split(i)||p.extra===preview.extra);
+        if(idx<0)choices.push(preview);else choices[idx]=preview;
+      }
+      return choices.sort((a,b)=>a.extra-b.extra).map(p=>decision(i,p));
+    });
+  }
+  function principle(rows){
+    const used=rows.filter(r=>!r.old);
+    if(!used.length)return lab.baseRule;
+    if(!isButton())return ruleTypes[lab.id].principle(used);
+    const peers=used.filter(r=>r.peers);
+    const parts=['Use a primary button to highlight the most important action for the user’s current goal.'];
+    if(used.some(r=>r.multiple))parts.push('By default, emphasize at most one action at a time.');
+    else if(used.some(r=>r.blocked))parts.push('Of the actions the user can take right now, emphasize at most one.');
+    else parts.push('When several actions are available, emphasize at most one.');
+    if(peers.length)parts.push(peers.some(r=>r.kind==='Exception')?
+      'Usually, keep equally important choices neutral.':
+      'If they are equally important, keep them neutral.');
+    return parts.join(' ');
+  }
+  function rationale(r){
+    if(r.reason)return r.reason;
+    if(r.old)return 'This earlier decision covers code organization. It has no effect on button emphasis.';
+    if(r.blocked)return 'Two buttons look primary, but only one works while the editor is open. The page can keep its highlight because the user cannot act there.';
+    if(r.favorsPeer)return 'One choice looks recommended even though the user can start with any option. This is an exception to keeping equal options neutral.';
+    if(r.multiple)return 'More than one highlighted action is available. The one-button limit becomes a default with a specific exception here.';
+    if(r.i===5&&r.p.option===0)return 'The emphasis stays on a button the user cannot use. This departs from highlighting the action that serves the current goal.';
+    if(r.peers)return 'The choices have equal priority. Neutral buttons avoid suggesting a preference.';
+    return [
+      '', 'The primary button signals which outcome the studio recommends.',
+      'With just one post, there is no competition between rows.',
+      'Only one setup screen is visible at a time. Buttons on other screens do not compete.',
+      'The primary button marks the action that schedules the email.',
+      'The highlight moves to the editor and returns to the page when editing ends.',
+      r.p.option===2?'The emphasis follows the user’s question, then returns to confirmation.':'Confirmation stays the main action even when a question is ready.'
+    ][r.i];
+  }
+  const sections=[
+    ['Examples','Example','No examples saved yet.'],
+    ['Exceptions','Exception','No saved choice calls for an exception.'],
+    ['Implementation notes','Implementation note','']
+  ];
+  function guidance(){
+    const rows=entries();
+    const lines=['Principle\n'+principle(rows)];
+    for(const [title,kind,empty] of sections){
+      const items=rows.filter(r=>r.kind===kind).map(r=>r.name+' — '+r.label+'\n'+r.text+(r.p.note?'\nYour reasoning\n'+r.p.note:''));
+      if(items.length||empty)lines.push(title+'\n'+(items.join('\n\n')||empty));
+    }
+    const checks=scenarioChecks(rows);
+    if(checks.length)lines.push(['How to check this rule',...checks.map(g=>[g.name,...g.tests.map(([action,expected])=>action+' → '+expected)].join('\n'))].join('\n\n'));
+    return lines.join('\n\n');
+  }
+  function navigation(){
+    const n=whole();
+    $('#progress').textContent=n+'/'+cases.length;
+    const progress=$('[data-do="summary"]');
+    progress.setAttribute('aria-label','Your rule, '+n+' of '+cases.length+' scenarios saved');
+    $('#cases').innerHTML=cases.map((c,i)=>`<button type="button" data-case="${i}" class="${picks[i]?'done':''}" ${i===current?'aria-current="true"':''}>${picks[i]?icon('tick',16):contentIcon(i,17)}${c.name}${picks[i]?'<span class="sr">, saved</span>':''}</button>`).join('');
+    $('#b-mobile').innerHTML=`<label for="b-choice">Scenario ${current+1} of ${cases.length}</label><div><select id="b-choice">${cases.map((c,i)=>`<option value="${i}" ${i===current?'selected':''}>${c.name}${picks[i]?' ✓':''}</option>`).join('')}</select>${symbol('m6 9 6 6 6-6',16)}</div>`;
+  }
+  $('#b-mobile').addEventListener('change',e=>{if(inExperiment()&&e.target.id==='b-choice')move(+e.target.value,true)});
+  function controls(){
+    const c=cases[current];
+    const single=isButton()&&current===2&&!extra;
+    const main=single?fields('How should Review look?',['Primary','Neutral'],option===2?1:0,'option').replace('data-option="1"','data-option="2"'):
+      current===3?fields(c.label,c.choices,extra,'extra'):fields(c.label,c.options,option,'option');
+    const more=c.extra?fields(c.extra,c.choices,extra,'extra'):'';
+    $('#test').innerHTML=`<div class="b-base"><span>Rule under review</span><p>${esc(lab.baseRule)}</p></div>
+       <h2 id="b-question" tabindex="-1">${c.title}</h2><p class="b-context">${c.context}</p>
+       <div class="b-choices">${main}${more}</div>`;
+    $('#decision').innerHTML=`<div id="b-noteBox" ${noteOpen?'':'hidden'}><label for="thought">Your reasoning</label><textarea rows="2" id="thought" placeholder="Why would you ship this?">${esc(notes[current])}</textarea></div>
+       <div class="b-bar"><div id="b-main"></div><button type="button" data-rule="note" id="note" aria-expanded="${noteOpen}" aria-controls="b-noteBox">${icon('edit',16)}${noteOpen?'Hide note':notes[current].trim()?'Edit note':'Add note'}</button></div>`;
+  }
+  function update(){
+    const p=live(),prior=kept(),saved=!dirty(),row=decision(current,p);
+    if(split(current))$('#test').querySelectorAll('[data-extra]').forEach(el=>{
+      const i=Number(el.dataset.extra),stored=!!kept(current,i);
+      el.classList.toggle('b-stored',stored);
+      el.setAttribute('aria-label',cases[current].choices[i]+(stored?', saved':''));
+    });
+    const reset=legacy(current,prior)?makeButton('remove','Remove old','b-small'):saved?(history.has(scope())?makeButton('undo',undoIcon+'Undo','b-small'):makeButton('remove','Remove','b-small')):
+      prior?makeButton('revert','Revert','b-small'):'';
+    const inspect=saved?makeButton('view',icon('tick',16)+(persistent?'Saved':'In this tab')+' · View rule'+icon('next',15),'b-saved'):
+      makeButton('preview',icon('book',16)+'Preview rule'+icon('next',15),'br-preview');
+    const message=`<div class="b-impact ${saved?'b-kept':''}"><div class="b-legend">
+       ${inspect}<span class="${row.kind==='Exception'?'b-exception':'br-example'}">${row.kind}</span>${reset}</div>
+       <p>${esc(row.text)}</p>${legacy(current,prior)?'<p class="b-legacy">Updating replaces your earlier file choice. '+sentence(current,prior)+'</p>':''}</div>`;
+    if($('#results').innerHTML!==message)$('#results').innerHTML=message;
+    const primary=saved?makeButton('advance',(whole()===cases.length?'Review your rule':'Next scenario')+icon('next',17),'dark'):
+      makeButton('keep',(prior?'Update rule':'Add to rule')+(prior?icon('tick',17):plus),'dark');
+    if($('#b-main').innerHTML!==primary)$('#b-main').innerHTML=primary;
+    const footer=`<button type="button" class="rl-source" data-do="source">${icon('book',16)}What the library added${icon('next',15)}</button><span class="rl-limit">Simulation only. Nothing is sent.</span>`;
+    if(!$('#safety .rl-source'))$('#safety').innerHTML=footer;
+  }
+  function pendingNote(){update()}
+  function focusCase(){
+    const mobile=$('#b-choice').getBoundingClientRect().width>0;
+    const el=mobile?$('#b-choice'):$('#cases [aria-current]');
+    el.focus({preventScroll:true});
+    if($('.scenarios').getBoundingClientRect().top<0)$('.scenarios').scrollIntoView({block:'start',behavior:'instant'});
+    announce(cases[current].name+'. '+cases[current].title);
+  }
+  function onChoice(){
+    const c=cases[current],p=live();
+    if(matchMedia('(max-width:820px)').matches){
+      const top=$('.b-choices').getBoundingClientRect().top;
+      const bottom=$('#decision').getBoundingClientRect().bottom;
+      const offset=Math.min(top-12,bottom-innerHeight+14);
+      if(offset>0)window.scrollBy({top:offset,behavior:'instant'});
+    }
+    announce((current===3?c.choices[extra]:isButton()&&current===2&&!extra?(option===2?'Neutral':'Primary'):c.options[option]+(c.extra?', '+c.choices[extra]:''))+'. '+decision(current,p).kind+'. '+sentence(current,p));
+  }
+  function finishSave(msg){
+    inProgress.delete(scope());
+    persist();navigation();update();
+    $('#b-main button').focus({preventScroll:true});
+    announce(msg+' '+whole()+' of '+cases.length+' scenarios. '+(persistent?'Saved in this browser.':'Saved only in this tab.'));
+  }
+  function keep(){
+    history.set(scope(),clean(kept())||null);
+    storeChoice(live());
+    finishSave(decision(current,picks[current]).kind+' saved. '+sentence(current,picks[current]));
+  }
+  function restore(p){
+    storeChoice(p);
+    if(p){edits[current]={option:p.option,extra:p.extra};notes[current]=p.note||''}
+    history.delete(scope());
+    move(current);finishSave(p?'Previous decision restored.':'Decision removed.');
+  }
+  function advance(){
+    const next=cases.map((_,i)=>(current+i+1)%cases.length).find(i=>!picks[i]);
+    if(next===undefined)summary();else move(next,true);
+  }
+  function evidence(){
+    const c=cases[current],exampleFiles=fixture.map((f,j)=>'// '+(fixture.length===1?['Compare','Approve','Queue','Onboarding','Email'][current]:'Step'+(j+1))+'.tsx\n'+f).join('\n\n');
+    const fileCount=warnings(),breach=counter>1;
+    const caveat=fileCount&&!breach?'The file check flags a conflict that the owner never sees here.':!fileCount&&breach?'The check passes, but the screen exceeds the limit.':'The screen and the file check agree in this example.';
+    panel('Evidence · '+c.name,`<h3>Postpetal’s rule</h3><p>Reserve the brand button for the main action. A screen can have zero or one.</p>
+      <h3>What to look for</h3><p>${c.evidence}</p>
+      <div class="b-check"><div>Primary buttons ${outcome?'before your click':'in the preview'}<b>${counter}</b></div>
+      <div>Simulated file check<b>${fileCount?fileCount+' warning'+(fileCount===1?'':'s'):'Passes'}</b></div>
+      <p>${caveat}</p></div>
+      ${current===3?`<fieldset><legend>Simulate the same setup in</legend><div class="inline">${c.options.map((x,i)=>`<button type="button" data-rule="file" data-file="${i}" aria-pressed="${option===i}">${x}</button>`).join('')}</div></fieldset>`:''}
+      <details class="b-details"><summary>How the check works</summary><p>The validator counts literal brand buttons in each source file. Rule Lab applies a simplified version to the preview code below. It never executes or changes Postpetal.</p>
+      <pre>${esc(exampleFiles)}</pre><p>The rule comes from this fictional example. The studio content and layouts are simulated.</p>
+</details>`);
+  }
+  function noteMarkup(r){
+    return r.p.note?`<p class="b-reason"><strong>Your reasoning</strong>${esc(r.p.note)}</p>`:'';
+  }
+  function statement(text,caption='Principle',before=''){
+    const previous=before.replace(/\.$/,'').split('. ');
+    const sentences=text.replace(/\.$/,'').split('. ');
+    const display=sentences.map((line,i)=>{
+      const piece=esc(line)+'.';
+      return before&&previous[i]!==line?'<mark>'+piece+'</mark>':piece;
+    }).join(' ');
+    return `<div class="b-statement"><h3>${caption}</h3><p>${display}</p></div>`;
+  }
+  function trace(rows){
+    return `<details class="b-details br-trace"><summary>How your decisions shaped the principle</summary>
+      <p><strong>Original rule</strong> ${esc(lab.baseRule)}</p>
+      ${rows.map(r=>`<p><strong>${esc(r.name)} · ${esc(r.label)}</strong> ${rationale(r)}</p>`).join('')}</details>`;
+  }
+  function previewRule(){
+    const candidate=live(),prior=kept(),r=decision(current,candidate);
+    const before=principle(entries()),after=principle(entries(candidate));
+    const last=prior&&decision(current,prior);
+    const different=before!==after;
+    const change=!last?'New '+r.kind.toLowerCase():last.kind===r.kind?'Updated '+r.kind.toLowerCase():last.kind+' → '+r.kind;
+    panel('Preview your rule',`<p class="b-count">${esc(r.name)} · ${esc(r.label)} · Unsaved</p>
+      ${statement(after,different?'Proposed principle':'Principle unchanged',before===lab.baseRule?'':before)}
+      <div class="br-proposal">
+        <h3>${change}</h3><p>${esc(r.text)}</p>${noteMarkup(r)}
+        <p class="br-impact">${rationale(r)}</p>
+      </div>
+      ${different||last?`<details class="b-details"><summary>Compare with ${whole()?'your saved rule':'the original rule'}</summary>
+        <p>${esc(before)}</p>${last?`<p><strong>${last.kind} · ${esc(last.label)}</strong></p><p>${esc(last.text)}</p>${noteMarkup(last)}`:''}</details>`:''}
+      <div class="bar">${makeButton('done','Keep exploring')}${makeButton('apply',prior?'Update rule':'Add to rule','dark')}</div>`);
+  }
+  function summary(mode='generated'){
+    const rows=entries(),n=whole(),previous=custom!==null;
+    const open=(i,p,label)=>makeButton('visit-'+i+(p&&split(i)?'-'+p.extra:''),esc(label||cases[i].name)+icon('next',16),'b-visit');
+    let content=`<p class="b-count">${n} of ${cases.length} scenarios saved · ${persistent?'This browser only':'This tab only'}</p>`;
+    if(mode==='edit'){
+      const source=guidance();
+      content+=`<h3><label for="draft">${previous?'Your edited text':'Edit the draft'}</label></h3>
+        <textarea id="draft" rows="13">${esc(custom??source)}</textarea>
+        <p id="draftState" class="disclose" role="status">Edits stay separate from the live rule. Nothing changes in Postpetal.</p>
+        <div class="bar"><button class="dark" data-do="copy">${icon('copy',16)}Copy text</button>${makeButton('generated','Back to decisions')}</div>
+        ${previous&&custom!==source?makeButton('replace','Replace edits with the latest rule','b-link'):''}`;
+    }else if(n){
+      content+=statement(principle(rows),rows.every(r=>r.old)?'Original principle':'Principle')+trace(rows);
+      for(const [title,kind,empty] of sections){
+        const group=rows.filter(r=>r.kind===kind);
+        if(!group.length&&!empty)continue;
+        content+=`<section class="br-group"><h3>${title} <span>${group.length}</span></h3>`;
+        content+=group.map(r=>`<div class="b-entry">${open(r.i,r.p,r.name+' · '+r.label)}
+          <p>${esc(r.text)}</p>${noteMarkup(r)}</div>`).join('')||`<p class="b-count">${empty}</p>`;
+        content+='</section>';
+      }
+      content+=`<details class="b-details rl-sources"><summary>What the library added</summary>
+        ${[...new Set(rows.map(r=>r.i))].map(i=>`<div>${ruleLink('source-'+i,cases[i].name)}<p>${esc(inquiries[lab.id][i][1])}</p></div>`).join('')}</details>`;
+      const checks=scenarioChecks(rows);
+      if(checks.length)content+=checkMarkup(checks);
+      content+=`<div class="bar br-actions">${makeButton('copy',icon('copy',16)+'Copy rule','dark')}${makeButton('edit',icon('edit',15)+(previous?'View my edits':'Edit text'))}</div>
+        <p id="draftState" role="status" class="disclose">${previous?'Your edited text stays separate. Copy rule uses your latest decisions.':'Select a scenario to revisit your decision.'}</p>`;
+      if(n<cases.length)content+=`<details class="b-details"><summary>Still to explore (${cases.length-n})</summary>${cases.map((c,i)=>picks[i]?'':open(i)).join('')}</details>`;
+      content+=`<div class="bar">${makeButton('clear','Start over','b-link')}${makeButton('done','Done','dark')}</div>`;
+    }else{
+      content+=statement(lab.baseRule,'Original rule')+
+        `<p>Try a button treatment, then select <b>Preview rule</b> to see how it affects the principle. Choose <b>Add to rule</b> to save it here as an example or exception.</p>
+        <div class="bar">${makeButton('done','Try '+cases[current].name+icon('next',16),'dark')}${previous?makeButton('edit','View my edits'):''}</div>`;
+    }
+    panel('Your '+esc(lab.name)+' rule',content);
+  }
+  async function copy(){
+    const text=guidance(),status=$('#draftState');
+    try{await navigator.clipboard.writeText(text);status.textContent='Rule copied.'}
+    catch{
+      const buffer=document.createElement('textarea');buffer.value=text;buffer.setAttribute('aria-label','Copy your rule');
+      status.after(buffer);buffer.focus();buffer.select();
+      let copied=false;try{copied=document.execCommand('copy')}catch{}
+      if(copied){buffer.remove();$('[data-rule=copy]').focus();status.textContent='Rule copied.'}
+      else status.textContent='Your rule is selected. Use your device’s copy command.';
+    }
+  }
+  function handle(id,b){
+    if(id.startsWith('source-'))showLibrary(Number(id.slice(7)),true);
+    else if(id.startsWith('origin-')){
+      const i=Number(id.slice(7));
+      if(isButton()&&i!==current){dialog.close();move(i,true)}
+      lab.source(i,true);
+    }
+    else if(id==='preview')previewRule();
+    else if(id==='apply'){dialog.close();keep()}
+    else if(id==='keep')keep();
+    else if(id==='advance')advance();
+    else if(id==='note'){
+      noteOpen=!noteOpen;controls();update();(noteOpen?$('#thought'):$('#note')).focus();
+    }else if(id==='undo')restore(history.get(scope()));
+    else if(id==='remove')restore(null);
+    else if(id==='revert')restore(kept());
+    else if(id==='file'){
+      option=+b.dataset.file;edits[current].option=option;preview();evidence();$('#dialog [data-file="'+option+'"]').focus({preventScroll:true});
+    }else if(id==='copy')copy();
+    else if(id==='edit')summary('edit');
+    else if(id==='generated'||id==='view')summary();
+    else if(id==='replace'){
+      panel('Replace your edits?',`<p>This replaces your manually edited text with the rule from your latest saved decisions.</p><div class="bar">${makeButton('edit','Cancel')}${makeButton('resetText','Replace edits','dark')}</div>`);
+    }else if(id==='resetText'){custom=null;persist();summary('edit')}
+    else if(id.startsWith('visit-')){
+      const [i,size]=id.slice(6).split('-').map(Number);dialog.close();
+      const p=size===undefined?picks[i]:kept(i,size);
+      if(p){inProgress.delete(scope(i,p.extra));edits[i]={option:p.option,extra:p.extra};notes[i]=p.note||''}
+      move(i,true);
+    }else if(id==='done')dialog.close();
+    else if(id==='clear'){
+      panel('Clear '+esc(lab.name)+' decisions?',`<p>This removes the saved choices and notes for all ${cases.length} ${esc(lab.name)} scenarios. Your separately edited text and other experiments stay intact.</p><div class="bar">${makeButton('generated','Cancel')}${makeButton('reset','Clear choices','dark')}</div>`);
+    }else if(id==='reset'){
+      picks={};for(const store of [history,inProgress])for(const id of store.keys())if(id.startsWith(lab.id+':'))store.delete(id);notes.fill('');edits.forEach(e=>{e.option=0;e.extra=1});persist();dialog.close();move(0,true);
+    }
+  }
+  return {isTask,navigation,controls,keep,handle,switchSize,update,pendingNote,focusCase,onChoice,summary,evidence,guidance,base};
+})();
+registerLab({id:'button',name:'Button',cases:buttonCases,heading:'Primary buttons',intro:'',baseRule:ruleWorkbench.base,source:ruleWorkbench.evidence,guidance:ruleWorkbench.guidance});
+
+
+
 
 // Switch · fictional case first, then two applications of Design Precedents.
 (()=>{
@@ -896,16 +1788,16 @@ const examples=[
 ];
 const sourceNotes=[
  {label:'Postpetal demo',title:'Start with the product',intro:'The schedule includes two posts at different stages. A change in permissions could mean different things to their owner.',test:'A post is already waiting when the owner grants permission for future work. Compare broad wording with a version that names both posts. The publishing policy stays the same.',limit:'The demo assumes that pending posts keep their existing approval step. Confirm the actual policy before using this wording elsewhere.',check:'Before the owner taps, ask which post will still need approval. If both versions are equally clear, keep the shorter one.'},
- {label:'Vitaly Friedman',title:'Change just one part',intro:'In a recipe discussion, the interviewer wanted to replace one missing ingredient. Friedman suggested giving people controls over individual parts of the answer.',test:'Start with one wrong price. Can you stop Tuesday without interrupting Thursday? Try placing Stop in a menu. Compare that route with a visible shortcut to the same action.',limit:'This example requires fresh approval after a stop. A shortcut may add clutter if owners already find Stop easily.',check:'Can someone find Stop without touching the channel switch? Do they expect Resume to require a new approval?',locator:'Design Precedents · revision.md · 5–11',url:'https://www.dive.club/deep-dives/vitaly-friedman',citation:'Dive Club · Vitaly Friedman · 34:43 and 35:00'},
- {label:'Alex Cornell',title:'Come back after time has passed',intro:'While designing Muse, Cornell found that someone checking on an agent also needed to know what it had just done. The team brought recent activity and current status closer together.',test:'Instead of watching the setting change, return on Wednesday. Show the last publication beside the next post, then see what turning automation off can still prevent.',limit:'The extra detail costs space and could be redundant for frequent visitors. The dates and publishing history here are fictional.',check:'Can the owner explain what went live without opening a second view? Try Monday as well. With nothing published yet, does the extra detail still help?',locator:'Design Precedents · control.md · 19–25',url:'https://www.youtube.com/watch?v=2SXW5PuvoiU&t=794s',citation:'Alex Cornell on Muse · 13:14',prior:'https://www.youtube.com/watch?v=2SXW5PuvoiU&t=405s'}
+ {label:'Vitaly Friedman',title:'Change just one part',intro:'In a recipe discussion, the interviewer wanted to replace one missing ingredient. Friedman suggested giving people controls over individual parts of the answer.',test:'Start with one wrong price. Can you stop Tuesday without interrupting Thursday? Try placing Stop in a menu. Compare that route with a visible shortcut to the same action.',limit:'This example requires fresh approval after a stop. A shortcut may add clutter if owners already find Stop easily.',check:'Can someone find Stop without touching the channel switch? Do they expect Resume to require a new approval?',url:'https://www.dive.club/deep-dives/vitaly-friedman',citation:'Dive Club · Vitaly Friedman · 34:43 and 35:00'},
+ {label:'Alex Cornell',title:'Come back after time has passed',intro:'While designing Muse, Cornell found that someone checking on an agent also needed to know what it had just done. The team brought recent activity and current status closer together.',test:'Instead of watching the setting change, return on Wednesday. Show the last publication beside the next post, then see what turning automation off can still prevent.',limit:'The extra detail costs space and could be redundant for frequent visitors. The dates and publishing history here are fictional.',check:'Can the owner explain what went live without opening a second view? Try Monday as well. With nothing published yet, does the extra detail still help?',url:'https://www.youtube.com/watch?v=2SXW5PuvoiU&t=794s',citation:'Alex Cornell on Muse · 13:14',prior:'https://www.youtube.com/watch?v=2SXW5PuvoiU&t=405s'}
 ];
 function trace(i,focus=false){
  const s=sourceNotes[i];
  const original=`<h3>Postpetal’s starting rule</h3><p>Flip a switch to change a setting right away.</p>
  <h3>Try the edge case</h3><p>Tuesday’s post is already waiting. Thursday’s is still in progress. Does the owner expect a new setting to change both?</p>
  <p class="disclose">This fictional studio uses simulated posts and activity. Nothing connects to a publisher.</p>`;
- const idea=`<div class="traceorigin">${i?'Library influence':'Simulated case'} · ${s.label}</div><h3>${s.title}</h3><p>${s.intro}</p><h3>What changed in the test</h3><p>${s.test}</p><h3>What to watch</h3><p>${s.check}</p><h3>Where this might fail</h3><p>${s.limit}</p>
- ${i?`<div class="refline">${s.locator}</div><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.citation} ↗</a>${s.prior?`<br><a href="${s.prior}" target="_blank" rel="noopener noreferrer">Earlier discussion · 06:45 ↗</a>`:''}<p class="disclose">This exercise adapts a published interview. The example is fictional.</p>`:''}`;
+ const idea=`<div class="traceorigin">${i?'Original inspiration':'Simulated case'} · ${s.label}</div><h3>${s.title}</h3><p>${s.intro}</p><h3>What changed in the test</h3><p>${s.test}</p><h3>What to watch</h3><p>${s.check}</p><h3>Where this might fail</h3><p>${s.limit}</p>
+ ${i?`<div class="refline">Original interview</div><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.citation} ↗</a>${s.prior?`<br><a href="${s.prior}" target="_blank" rel="noopener noreferrer">Earlier discussion · 06:45 ↗</a>`:''}<p class="disclose">This exercise adapts a published interview. The example is fictional.</p>`:''}`;
  panel(focus?'Why this test?':'The starting Switch rule',focus?idea+'<div class="split"></div>'+original:original+'<div class="split"></div>'+idea);
 }
 const cardInfo=[
@@ -926,10 +1818,10 @@ function render({i,scene:s,option:o,extra}){
  const weekday=past?'Wednesday':'Monday';
 
  const scope= i===0&&o ?
-   (on?'Tuesday still needs you. From Thursday, Rue’s check is enough.':'Turn this on to start with Thursday. Tuesday will still need your approval.') :
-   i===0 ? (on?'Rue checks regular posts before they go out.':'You review each post after Rue checks it.') :
-   i===1?(on?'Rue checks regular posts. You can stop a post separately.':'New posts need you. Turning this off keeps existing approvals intact.'):
-   on?'Rue checks regular posts before they publish.':'Unpublished posts now need your approval.';
+   (on?'Tuesday still needs you. From Thursday, your reviewer’s check is enough.':'Turn this on to start with Thursday. Tuesday will still need your approval.') :
+   i===0 ? (on?'New posts can publish after review.':'New posts need your approval.') :
+   i===1?(on?'Your reviewer checks regular posts. You can stop a post separately.':'New posts need you. Turning this off keeps existing approvals intact.'):
+   on?'Your reviewer checks regular posts before they publish.':'Unpublished posts now need your approval.';
  const toggle=`<div class="publishSetting ${on?'ison':''}">
  <div><strong>Publish regular posts automatically</strong><p id="switchHelp">${scope}</p></div>
  <button role="switch" aria-checked="${on}" aria-label="Publish regular posts automatically" aria-describedby="switchHelp" data-mock="toggle" class="realSwitch"><span></span></button></div>`;
@@ -944,7 +1836,7 @@ function render({i,scene:s,option:o,extra}){
  let result='',detail='',tone='plain';
  if(i===0){
    result=on?'Tuesday still needs you':'Try the switch';
-   detail=on?'Thursday can go live after Rue checks it. Tuesday keeps its original approval step. This is the policy we’re testing.':'Make a prediction before you tap. Then compare both versions of the wording.';
+   detail=on?'Thursday can go live after your reviewer checks it. Tuesday keeps its original approval step. This is the policy we’re testing.':'Make a prediction before you tap. Then compare both versions of the wording.';
    if(on)tone='ok';
  }else if(i===1){
    const thuOk=status[1]==='Automatic';
@@ -962,7 +1854,7 @@ function render({i,scene:s,option:o,extra}){
      result='Both posts can go out';detail='Find the smallest change that protects Tuesday without touching Thursday. Compare both designs.';
    }
  }else{
-   result=on?'Automatic publishing is on':past?'One published, one stopped':'Both posts now need you';
+   result=on?'Automatic publishing is on':past?'One published, one needs approval':'Both posts now need you';
    detail=on?'Try turning the switch off. Check whether the setting tells you what happened while you were away.':past?'Tuesday went live at 9 am. Thursday now needs you. Switching off future publishing leaves Tuesday online.':'You returned before either post went live. Come back on Wednesday to see what changes.';
    if(!on)tone=past?'warn':'ok';
    if(!on&&!activity){
@@ -979,7 +1871,7 @@ function render({i,scene:s,option:o,extra}){
  ${i===2?toggle+view:view+toggle}
  </div>`;
  const feedback=`<div class="finding ${tone}">${tone==='ok'?icon('tick',17):tone==='warn'?icon('warn',16):''}${result}</div><p>${detail}</p>
- <button class="origin" data-do="trace">${icon('book',16)}<span>Why this test?</span> <span>${sourceNotes[i].label}</span>${icon('next',15)}</button>`;
+`;
  return {preview,feedback};
 }
 function hideMenu(){
@@ -993,7 +1885,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('button,.quickmenu,di
 registerLab({
  id:'switch',name:'Switch',cases:examples,
  heading:'A switch changes a setting right away.',
- intro:'Try each task as the studio owner. Compare the designs, then keep the version you’d ship.',
+ intro:'Try the controls and preview how your decisions change the rule.',
  baseRule:'Flip a switch to change a setting right away.',
  start(i){return {on:i!==0,holds:[false,false],resumed:[false,false],menu:-1,view:false}},
  retain(i,key){return key==='option'},
@@ -1005,25 +1897,11 @@ registerLab({
    if(action.startsWith('hold')){const k=+action.at(-1);s.resumed[k]=s.holds[k];s.holds[k]=!s.holds[k]}
  },
  render,source:trace,
- guidance(picks){const implications=[this.baseRule];
-   if(picks[0]?.option)implications.push('For a change of permissions, identify its scope before the tap.');
-   if(picks[2]?.option)implications.push('Distinguish completed work from work the switch can still affect.');
-   return [implications.join(' '),'For this publishing screen',...Object.entries(picks).map(([i,p])=>examples[i].rules[p.option]+(p.note?' '+p.note:''))].join('\n\n')},
- changes(picks){
-   const chosen=Object.values(picks).filter(p=>p.option).length;
-   if(!chosen)return 'The switch stays simple. Test whether owners can find the consequences elsewhere when they need them.';
-   return 'The switch still acts immediately. Your choices add guidance for the publishing screen.'+(picks[1]?.option?' Showing Stop in the open changes where people find it. It leaves the approval policy intact.':'')
- },
- questions(picks){
-   if(picks[1]?.option)return 'Is Stop common enough to show on every post? How would an owner learn that Resume requires fresh approval?';
-   if(picks[2])return 'Could someone returning after a week tell what they can still prevent?';
-   return 'Which pending posts should keep their original approval step? Confirm that policy before shipping the wording.'
- }
+ guidance:ruleWorkbench.guidance
 });
 })();
 
 
-registerLab({id:'button',name:'Button',cases:buttonCases,heading:'At most one primary button per screen.',intro:'Change the buttons and try them in context. Keep the versions you’d ship to draft your own rule.',baseRule:'Highlight at most one action on each screen.'});
 
 // Pager · all data, timers and actions belong to this simulation.
 (() => {
@@ -1035,28 +1913,28 @@ registerLab({id:'button',name:'Button',cases:buttonCases,heading:'At most one pr
   ];
   // Treat the first draft as the shared offer with its price question answered.
   const all = tasks.map((_,id)=>id);
-  const versions = ['Version A','Version B'];
+  const versions = ['All drafts','Filtered list'];
   const tests = [
     {
       name:'Two posts', title:'Do the prices match?',
       context:'Open First class. Use the arrows to find Last call, then double-check the first price. Leave both unapproved.',
       extra:'Starting list', choices:['All types','Social only'],
-      options:[...versions,'Version C'],
+      options:[...versions,'Name the list'],
       rules:['Page through the full review set, even after filtering.','Page through the tasks visible when review began, in their original order.','Keep the full review set and name it beside the position.']
     },
     {
-      name:'Last post', title:'Finish today’s reviews',
+      options:['Continue automatically','Show recap'],name:'Last post', title:'Finish today’s reviews',
       context:'You opened the last Social draft. The price is correct. Approve it, then finish anything else waiting for you.',
       extra:'Other drafts waiting', choices:['None','Two'],
       rules:['After approval, move to the next waiting task in the full set, wrapping once.','Finish the starting list first. Show what remains and let the owner continue.']
     },
     {
-      name:'A correction', title:'Take back one approval',
+      options:['Full list','Starting list'],name:'A correction', title:'Take back one approval',
       context:'First class should say $54. Undo its approval without changing Last call. Try both approval times.',
       extra:'You approved First class', choices:['Just now','Earlier today'],
       rules:['Keep earlier approvals reachable in the full review set.','Keep the starting list stable. Find older approvals in Tasks under In progress.']
     }
-  ].map(t=>({label:'Try the same task in',options:versions,...t}));
+  ].map(t=>({label:'How should navigation work?',options:versions,...t}));
 
   const pending = (s,ids=all)=>ids.filter(id=>!s.done.has(id));
   const base = s=>all.filter(id=>s.done.has(id)===s.progress);
@@ -1266,7 +2144,7 @@ registerLab({id:'button',name:'Button',cases:buttonCases,heading:'At most one pr
     const route=s.trail.length?`${s.trail.length>5?'… → ':''}${s.trail.slice(-5).map(esc).join(' → ')}`:'Select Review to open a draft.';
     return `${stat(...totals)}${line}
       <p class="pgTrail"><b>This run · ${step}</b><br>${route}</p>
-      ${s.steps?`<button class="origin" data-do="trace">${icon('book',16)}<span>Why this test?</span>${icon('next',15)}</button>`:''}`;
+`;
   }
   function render({scene:s,i,option}){
     const body=s.view==='list'?list(s):s.view==='summary'?recap(s):detail(s,option);
@@ -1304,38 +2182,38 @@ registerLab({id:'button',name:'Button',cases:buttonCases,heading:'At most one pr
   const notes=[
     {
       product:'Imagine you filtered the queue to Social and opened the first post. What should Next show you?',
-      variants:'A follows the full review order. B freezes the visible For you rows on entry. C changes only the position label in A. The same arrows, shortcuts and draft copy appear throughout.',
+      variants:'“All drafts” follows the full review order. “Filtered list” keeps the drafts visible when the review began. “Name the list” adds a label to the full count.',
       source:'Jan Gehl · Cities for People, Copenhagen street counts',
       link:'https://www.archdaily.com/903856/imagine-podcast-launches-first-episode-cities-for-people-featuring-jan-gehl',
-      ref:'attention.md 43–49',
+      ref:'Count returns separately from first visits',
       account:'Gehl counted people crossing an intersection separately from those sitting in a square.',
-      interpretation:'The note suggests distinguishing first visits from returns when observing a comparison.',
+      interpretation:'Distinguish first visits from returns when observing a comparison.',
       test:'The first test was a single Next from a filtered list. Now the two prices differ and you have a reason to go back. The lab counts unique Social drafts and repeat visits separately. A return could be deliberate or a detour.',
       second:'Andy Madrick · Dive Club, 01:00–02:00 and 08:39–11:00',
       secondLink:'https://www.dive.club/deep-dives/andy-madrick',
-      secondRef:'unexpected.md 37–43',
+      secondRef:'Change one thing at a time',
       secondAccount:'One released modal had a larger button, complicating the comparison.',
-      secondInterpretation:'The note suggests isolating one variable between finalists.',
-      secondTest:'Version C keeps A’s destinations and changes only the label. It tests whether naming a broader set is enough.'
+      secondInterpretation:'Keep the two designs identical except for the detail being tested.',
+      secondTest:'“Name the list” follows the same order as “All drafts” and changes only the label. It tests whether naming a broader set is enough.'
     },
     {
       product:'You just approved the final social post. Should the review end here or move to a different channel?',
-      variants:'A keeps the review moving across types. B uses the starting rows for paging and automatic advance, then offers a handoff to the remaining work. A scoped recap and its Continue action are hypothetical.',
+      variants:'“Continue automatically” can move across draft types. “Show recap” finishes the starting group and lets the owner choose whether to continue.',
       source:'Emmet Connolly · Dive Club, 06:00–08:00 and 09:24',
       link:'https://www.dive.club/deep-dives/emmet-connolly',
-      ref:'revision.md 13–19',
+      ref:'Check what used to work',
       account:'Customers changed a support agent’s instructions and sometimes lost successful resolutions elsewhere.',
-      interpretation:'The note proposes retesting a previously successful task alongside the one a change addresses.',
+      interpretation:'When you improve one task, retest a task people could already complete.',
       test:'Reverse the goal. After finishing Social, clear the entire queue. Try two waiting drafts and then none. Look for an extra decision when the owner wants to keep moving. The original account concerns support work. The transfer to review navigation is a hypothesis.'
     },
     {
       product:'You approved the wrong item and only notice it after moving on. Try to find it again.',
-      variants:'A pages through all four tasks. B keeps the For you rows present when review began. Just now starts after advancing to Last call, with the rest of an eight-second Undo window. Earlier today starts a fresh review. Both versions keep the route through In progress.',
+      variants:'“Full list” includes approved tasks. “Starting list” keeps the items visible when the review began. Try a recent approval and an older one.',
       source:'Alex Cornell · Muse, 06:45 and 13:14',
       link:'https://www.youtube.com/watch?v=2SXW5PuvoiU&t=794s',
-      ref:'control.md 19–25',
+      ref:'Find a past decision after time away',
       account:'In Muse, checking on an agent required some recent activity alongside its present status.',
-      interpretation:'The note suggests starting after an absence and looking for a route to the record.',
+      interpretation:'Return after an absence and look for the record of what happened.',
       test:'Start a new visit after the approval message has disappeared. Try recovering the older decision from the same draft, then repeat just after approval. Time and list membership both change, so this contrast cannot isolate the effect of the message.'
     }
   ];
@@ -1350,44 +2228,90 @@ registerLab({id:'button',name:'Button',cases:buttonCases,heading:'At most one pr
     }
     const citation=(label,url,ref,account,reading,test)=>`<div class="split">
       <h3>${esc(ref)}</h3><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>
-      <p class="pgRef">Account in the note</p><p>${esc(account)}</p>
-      <p class="pgRef">Library interpretation</p><p>${esc(reading)}</p>
+      <p class="pgRef">Source summary</p><p>${esc(account)}</p>
+      <p class="pgRef">Original interpretation</p><p>${esc(reading)}</p>
       <p class="pgRef">What changed here</p><p>${esc(test)}</p></div>`;
     panel(tests[i].name+' · Behind the test',`<h3>What to try in Postpetal</h3>
       <p>${esc(n.product)}</p>
       <h3>The comparison</h3><p>${esc(n.variants)}</p>
       ${citation(n.source,n.link,n.ref,n.account,n.interpretation,n.test)}
       ${n.second?citation(n.second,n.secondLink,n.secondRef,n.secondAccount,n.secondInterpretation,n.secondTest):''}
-      <p class="disclose">These scenarios use fictional drafts and simulated timing. See library/decisions for the source notes. Each proposed application is a hypothesis.</p>`);
+      <p class="disclose">These scenarios use fictional drafts and simulated timing. The links above open the original references. Each proposed application is a hypothesis.</p>`);
   }
   const rule='Use the arrows to move within a single list.';
   registerLab({
     id:'pager',name:'Pager',cases:tests,heading:'Where does Next take you?',
-    intro:'Try three simulated reviews. Switch versions to replay a task, then keep the one you’d ship.',
+    intro:'Try three simulated reviews. Change a treatment and preview its effect on the rule.',
     baseRule:rule,start,act,render,source,
-    guidance(picks){
-      const lines=Object.entries(picks).map(([i,p])=>{
-        const c=tests[i];
-        return c.name+' · '+c.choices[p.extra]+'\n'+c.rules[p.option]+(p.note?'\n'+p.note:'');
-      });
-      return ['Pager\n'+rule,'Postpetal review · draft',...lines].join('\n\n');
-    },
-    changes(picks){
-      const narrowed=Object.values(picks).filter(p=>p.option===1).length;
-      return (narrowed?'You kept the starting list in '+narrowed+(narrowed===1?' case.':' cases.'):'Your choices keep the full review set.')+
-        (picks[0]?.option===2?' You also named the set beside the count.':'')+
-        ' These choices describe how Tasks supplies the list. The shared arrows stay the same.';
-    },
-    questions(picks){
-      if(new Set(Object.values(picks).map(p=>p.option===1)).size>1)return 'What tells the owner which list applies when the rules differ between tasks?';
-      return picks[0]?.option===1||picks[1]?.option===1||picks[2]?.option===1?
-        'How would someone find an older approval or continue through every draft after starting with a filter?':
-        'After filtering to two posts, what would an owner expect the second position to contain?';
-    }
+    guidance:ruleWorkbench.guidance
   });
 })();
+
+// Fictional delivery state. No mail, account, clock or service is connected.
+(()=>{
+ const timing={extra:'When do you undo?',choices:['Time passed','Before delivery']};
+ const scenarios=[
+   {name:'Undo a stop',title:'You stopped the wrong email.',context:'Thursday’s email was approved. Stop delivery, then try to get its schedule back. What if you dismiss the message first?',label:'Where can you undo the stop?',options:['Message only','Also on the email'],...timing},
+   {name:'Resume later',title:'You paused it on purpose.',context:'You paused this email yesterday to check the date. Open it again. Does the button make it clear whether the email will go out?',label:'What should the button say?',options:['Resume','Review email']},
+   {name:'Undo a deletion',title:'You deleted the wrong email.',context:'Try deleting an approved email, then bring it back. Compare the interruption with the risk of missing the delivery.',label:'When should deletion happen?',options:['After confirmation','Immediately'],...timing}
+ ];
+ function start(i){return {phase:i===1?'paused':'scheduled',dismissed:false}}
+ function act({i,scene:s,action,option,extra}){
+   if(action==='dismiss'){s.dismissed=true;return}
+   if(action==='delete')s.phase=option?'deleted':'confirm';
+   if(action==='cancel')s.phase='scheduled';
+   if(action==='confirm')s.phase='deleted';
+   if(action==='stop')s.phase='stopped';
+   if(action==='resume')s.phase='review';
+   if(action==='approve'&&(i===1||extra))s.phase='approved';
+   if(action==='reverse')s.phase=extra?'restored':'late';
+ }
+ function render({i,option,extra,scene:s}){
+   const button=(cmd,label,kind='ink')=>btn(kind,label,cmd);
+   const status={scheduled:'Scheduled',paused:'Paused',review:'Needs approval',approved:'Scheduled',stopped:'Stopped',deleted:'Deleted',restored:'Scheduled',late:'Needs review',confirm:'Scheduled'}[s.phase];
+   const messages={
+    scheduled:'The email will go out on Thursday at 10 AM.',paused:'You paused this delivery yesterday.',stopped:'Delivery stopped. Its approval has been withdrawn.',
+    deleted:'The email and its scheduled delivery have been removed.',review:'Nothing will go out until you approve it again.',
+    restored:'Undo restored the original approval. Delivery is back on for Thursday at 10 AM.',
+    late:'The original time has passed. The draft is back for review. A new delivery time and approval are required.',
+    approved:'You approved this delivery again for Thursday at 10 AM.',confirm:'Canceling keeps the scheduled delivery.'
+   };
+   let actions='',notice='',text=messages[s.phase];
+   if(s.phase==='scheduled')actions=i?button('delete','Delete email','soft'):button('stop','Stop delivery');
+   if(s.phase==='paused')actions=button('resume',scenarios[1].options[option]);
+   if(s.phase==='review')actions=button('approve','Approve delivery','brand');
+   if(s.phase==='deleted')actions=button('reverse','Undo deletion');
+   if(s.phase==='stopped'){
+     if(!s.dismissed)notice=`<div class="rl-alert"><span>Delivery stopped</span>${button('reverse','Undo stop','soft')}<button aria-label="Dismiss message" data-mock="dismiss">${icon('close',16)}</button></div>`;
+     if(option&&s.dismissed)actions=button('reverse','Undo stop','soft');
+     else if(s.dismissed){
+       if(extra){actions=button('resume','Review email');text='The Undo message is gone. Review the email to schedule it again.'}
+       else text='The Undo message is gone and the delivery time has passed. The email remains paused.';
+     }
+   }
+   if(s.phase==='confirm'){
+     actions=button('cancel','Cancel','soft')+button('confirm','Delete email');
+     text='This will remove the email and cancel Thursday’s delivery to 412 subscribers.';
+   }
+   const gone=s.phase==='deleted';
+   const ready=s.phase==='scheduled'||s.phase==='approved'||s.phase==='restored';
+   const card=`<div class="mock rl-email">
+    <div class="mheader"><div class="wordmark" role="img" aria-label="Postpetal"><svg viewBox="0 0 36 32" width="20" height="18" fill="currentColor" aria-hidden="true"><path d="M17 30C5 30 1 23 1 11C12 11 17 19 17 30ZM19 30C19 19 24 11 35 11C35 23 30 30 19 30ZM18 20C11 13 12 6 18 0C24 6 25 13 18 20Z"/></svg>Postpetal</div><span>Odd Cup Studio</span></div>
+    <div class="rl-art photo0 ${gone?'rl-removed':''}"><span>Clay after<br><em>hours.</em></span></div>
+    <div class="rl-line">Newsletter · 412 subscribers<strong class="${ready?'ready':''}">${status}</strong></div>
+    <h2>${s.phase==='confirm'?'Delete this newsletter?':'Friday’s wheel workshop'}</h2>
+    <p role="status">${text}</p>
+    ${(gone||s.phase==='stopped')&&!extra?'<p class="rl-clock">It’s now Thursday at 11 AM. The 10 AM delivery time has passed.</p>':''}
+    <div class="rl-actions">${actions}</div>${notice}</div>`;
+   return {preview:card,feedback:''};
+ }
+ registerLab({id:'newsletter',name:'Undo',heading:'Undo',intro:'',revision:2,cases:scenarios,
+   baseRule:'Undo should put things back the way they were.',start,act,render});
+})();
+
 /* LAB:components
 Add registerLab({...}) just above this comment. Use a lowercase id, unique name, heading, intro, baseRule and an array of cases.
+To use the common workbench, add matching inquiries and a ruleTypes entry for the lab, with icons, principle(rows) and choose(i,option,extra).
 Each case needs {name,title,context,label,options} and may set {extra,choices}. Options and choices are arrays of labels.
 start(i,option,extra) returns fresh scene state. act({i,option,extra,scene,action}) changes it when a preview button with data-mock is pressed.
 render({i,option,extra,scene,c}) returns trusted {preview,feedback} HTML. Use data-do="trace" on a Why this test? button.
@@ -1399,7 +2323,7 @@ const picker=$('#component');
 for(const {id,name} of labs.values())picker.add(new Option(name,id));
 function fromLink(){
   const id=location.hash.slice(1);
-  loadComponent(labs.has(id)?id:labs.keys().next().value);
+  loadComponent(labs.has(id)?id:'button');
 }
 picker.addEventListener('change',()=>{
   const id=picker.value;

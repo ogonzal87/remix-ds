@@ -1,8 +1,8 @@
 # Design Systems Library
 
-Look up a decision when reviewing primary button hierarchy, an action menu, a confirmation dialog or a toast with Undo. Five systems give us different ways to ask where a convention stops working. Check the behavior in the product before choosing a rule.
+Look up a decision when reviewing buttons, switches, a pager, an action menu, a confirmation dialog or a toast with Undo. Five systems give us different ways to ask where a convention stops working. Check the behavior in the product before choosing a rule.
 
-Each **Source** links to official guidance. **Reviewed** records when we checked that source. **Guidance** is a paraphrase. **Limit** and **Try** are Remix’s interpretation and a proposed check. For menus and toasts, the USWDS examples use related patterns marked **Adjacent**. The primary button entry uses the USWDS Button guidance directly.
+Each **Source** links to official guidance. **Reviewed** records when we checked that source. **Guidance** is a paraphrase. **Limit** and **Try** are Remix’s interpretation and a proposed check. An **Adjacent** record describes a related pattern. For example, page navigation can help test a review queue, but it does not decide which tasks belong to the queue.
 
 ## Look up a decision
 
@@ -14,6 +14,8 @@ From the Remix checkout, run `python3 -B core/library.py ds button --standard` f
 - **Menu.** One system emphasizes quick access, another emphasizes separating risky actions. Test how easily people can identify the safe option on touch and with a keyboard.
 - **Dialog.** A confirmation can protect someone from loss. If a reversal is immediate, complete and easy to find, the interruption can cost more than it saves.
 - **Toast.** An optional notification may time out. A required action or the only path to recovery needs a durable home. Check what happens to an earlier action after a later edit.
+- **Switch.** An immediate change can have limits. Which pending items will change, and which completed actions cannot be reversed?
+- **Pager.** A position needs a collection. Compare the same arrows after filtering, approving the final item and returning to a previous decision.
 
 ## Review a source
 
@@ -348,3 +350,167 @@ Rule Lab snapshots are independent of this library. For a new experiment, choose
 **Try** After the feedback disappears, ask someone to explain what they can still recover and which decision is final.
 
 **Cue** result in destroying a user
+
+## Switch
+
+### switch.carbon · IBM Carbon
+
+**Source** [Toggle · When to use](https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines)
+
+**Reviewed** 2026-12-26
+
+**Scope** Direct
+
+**Guidance** Use a toggle for one immediately applied, reversible setting that needs no confirmation.
+
+**Limit** Turning off a setting cannot retract work that already happened.
+
+**Try** After a post goes live, switch off automatic publishing and check which posts still change.
+
+**Cue** change is reversible without additional confirmation
+
+### switch.fluent · Microsoft Fluent 2
+
+**Source** [Switch · Content · Labels](https://fluent2.microsoft.design/components/web/react/core/switch/usage)
+
+**Reviewed** 2026-12-26
+
+**Scope** Direct
+
+**Guidance** Name the setting with a concise noun phrase and let the control convey its state.
+
+**Limit** A short label alone may leave the start date or affected items unclear.
+
+**Try** Compare a short setting name alone with a caption naming the first affected item.
+
+**Cue** short noun phrase for the label
+
+### switch.patternfly · PatternFly
+
+**Source** [Switch · Usage](https://www.patternfly.org/components/switch/design-guidelines/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Direct
+
+**Guidance** Save on activation without asking for a separate save step. Identify which setting changes.
+
+**Limit** Saving a broad preference does not settle how individual exceptions work.
+
+**Try** Stop one post while leaving the channel setting unchanged.
+
+**Cue** change should save automatically
+
+### switch.primer · GitHub Primer
+
+**Source** [ToggleSwitch · With a caption](https://primer.style/product/components/toggle-switch/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Direct
+
+**Guidance** A switch can include a descriptive caption associated with the control.
+
+**Limit** A caption can explain the policy but cannot replace the actual status of each item.
+
+**Try** Ask which queued items will change before activating the switch. Check the caption with a screen reader.
+
+**Cue** id of the DOM node that describes the switch
+
+### switch.uswds · USWDS
+
+**Source** [Checkbox · When to use the checkbox component](https://designsystem.digital.gov/components/checkbox/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** A checkbox can represent an answer with two opposite states or record an acknowledgment.
+
+**Limit** This is about form answers. It does not specify when a live setting takes effect.
+
+**Try** Distinguish collecting consent from applying a reversible preference immediately.
+
+**Cue** To allow users to toggle answers
+
+## Pager
+
+### pager.uswds · USWDS
+
+**Source** [Pagination · About the pagination component](https://designsystem.digital.gov/components/pagination/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** Pagination divides content by amount. A meaningful boundary such as a subject or step is a different kind of transition.
+
+**Limit** A review queue can contain meaningful groups. Standard pagination alone cannot decide when to cross one.
+
+**Try** Finish a filtered group and compare automatic continuation with a choice to see other groups.
+
+**Cue** not split by any meaningful attribute
+
+### pager.patternfly · PatternFly
+
+**Source** [Pagination · Full pagination](https://www.patternfly.org/components/pagination/design-guidelines/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** Show the current position and the total. The previous and next controls move one page at a time.
+
+**Limit** A valid position can still be misleading if the user expects a different set.
+
+**Try** Filter to two items. Compare a bare position with a position that names the list.
+
+**Cue** Displays the current location and the total
+
+### pager.primer · GitHub Primer
+
+**Source** [Pagination · Props](https://primer.style/product/components/pagination/)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** The selected page and the total page count are separate inputs to pagination.
+
+**Limit** The host application still determines which items belong to that count.
+
+**Try** Check that the count and both arrows describe the same set before and after approval.
+
+**Cue** The total number of pages.
+
+### pager.carbon · IBM Carbon
+
+**Source** [Pagination · Page looping](https://www.carbondesignsystem.com/building-blocks/core/components/pagination/guidelines)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** The navigation variant can stop at the ends or cycle through the available pages.
+
+**Limit** Looping within one set says nothing about automatically entering a different set.
+
+**Try** At the last item, compare wrapping within the starting group with explicitly leaving it.
+
+**Cue** loop through the available pages continuously
+
+### pager.fluent · Microsoft Fluent 2
+
+**Source** [Carousel · Steps](https://fluent2.microsoft.design/components/web/react/core/carousel/usage)
+
+**Reviewed** 2026-12-26
+
+**Scope** Adjacent
+
+**Guidance** The Steps treatment pairs directional arrows with a position indicator.
+
+**Limit** A carousel presents content. An approval changes state and may change what is still waiting.
+
+**Try** Return to an approved item and check whether its position still makes sense.
+
+**Cue** displays the chevrons and step element

@@ -57,7 +57,7 @@ On a new installation expect `standard | 8 shared | 0 private | 8 total`. Open a
 
 ### Compare component guidance
 
-The [Design Systems Library](library/design-systems/README.md) covers primary button hierarchy, action menus, confirmation dialogs and toasts across five systems. It works offline and stays separate from personal notes. Run `python3 -B core/library.py ds button --standard` for button hierarchy.
+The [Design Systems Library](library/design-systems/README.md) covers primary button hierarchy, action menus, confirmation dialogs, toasts, switches and pager navigation across five systems. It works offline and stays separate from personal notes. Run `python3 -B core/library.py ds button --standard` for button hierarchy. Try `ds switch` or `ds pager` for related comparisons. Each scenario in Rule Lab separates what the library contributed from decisions the designer still owns.
 
 ## Add your own notes
 

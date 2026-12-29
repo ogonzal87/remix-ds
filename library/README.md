@@ -34,6 +34,10 @@ The [digest format](schema/decision.md) describes how to add personal notes. The
 
 The [Design Systems Library](design-systems/README.md) is a second source. It compares official guidance on buttons, menus, dialogs, toasts, switches and pager navigation across five design systems. The separate `ds` lookup reads it, and it is not counted among the notes above.
 
+## Prototype mistakes
+
+[What not to do when prototyping](prototype-mistakes.md) lists visual habits that make an interface look generated, with what to do instead. `remix-ds` reads it before styling a prototype. It comes from one article and is not counted among the notes above.
+
 ## Reuse the notes
 
 The original summaries and experiments are available under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). Follow the source links for the creators’ own accounts. See [attribution and exclusions](../NOTICE.md).

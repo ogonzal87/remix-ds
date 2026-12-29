@@ -31,6 +31,8 @@ Compare current behavior with a credible alternative in the same task. Change a 
 
 If asked for a prototype, use the existing Remix Rule Lab when available. Use the specified project or run `path rule-lab` in the same mode. Treat a bundled lab as a template. For new work, copy it into the designer’s project outside the Remix checkout and give the copy its own browser storage key. Edit a connected original only on explicit request. Search within the file for `LAB:components` and `LAB:styles` to skip the embedded assets. Follow the registration contract there and add a named component with its own cases, sources and decision state. Preserve existing components and drafts. Generate interactions from the inspected system with fictional content and inert side effects. Mark simulations clearly. Check normal use, the counterexample, recovery, mobile layout, switching and saved choices. If a lab is unavailable, use a small standalone local preview.
 
+Before styling any prototype, read [what not to do when prototyping](../../library/prototype-mistakes.md). Check the finished screen against it and fix what you find before showing it. The product’s own design system and explicit requests take priority over that list.
+
 Show the discovery and how to try it. When asked about learning, contrast the product-only test with what each source added. Keep proposed guidance editable. Distinguish reusable component guidance from product-specific behavior and adopted rules. Do not change the reviewed system, publish or save lessons to the library without explicit agreement.
 
 ## Draft the rule from decisions

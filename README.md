@@ -14,7 +14,7 @@ Remix Design Systems is two skills and a library of notes. A skill is a plain te
 2. **Bring a brief.** Type “Use remix-ds” and name a component or a rule, or ask it to find one worth testing.
 3. **Get a challenge.** Remix Design Systems reads the guidance, the component and its real uses. It names the tension, compares the current behavior with a credible alternative and gives the strongest reason to keep the original rule.
 4. **Riff and test.** Change a condition and see whether the recommendation reverses. Ask for a small prototype to try the rule in context. You decide what becomes guidance.
-5. **Add your own notes.** Give `remix-ds-distill` an interview or article you saved. It extracts the decisions worth reusing and saves them to a private library on your computer.
+5. **Add your own notes.** Give `remix-ds-distill` an interview or article you saved. It lists the decisions worth reusing, you pick the ones you want, and it saves those to a private library on your computer.
 
 ## Set up
 
@@ -112,7 +112,7 @@ This is for maintainers. Ask Distill to publish, from a git clone of this reposi
 
 > Use remix-ds-distill. Read the attached clip and publish the design systems decisions to the shared library.
 
-Distill writes each decision in the shared format, updates the index, rebuilds the chat file, runs the tests and opens a pull request. Nothing reaches the main branch until you merge it. If a decision belongs to another Remix library, Distill says so and continues there when you have a clone of it.
+Distill first lists the notes in the chat, numbered, and waits for you to pick. It writes only your picks in the shared format, updates the index, rebuilds the chat file, runs the tests and opens a pull request. Nothing reaches the main branch until you merge it. If a decision belongs to another Remix library, Distill says so and continues there when you have a clone of it.
 
 ## Where things live
 

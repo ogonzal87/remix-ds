@@ -100,7 +100,7 @@ Ask “What did you borrow from me?” to distinguish your preferences from othe
 ```sh
 python3 -B core/library.py status
 python3 -B core/library.py index --standard
-python3 -B core/library.py show systems/try-the-content-before-choosing-the-component --standard
+python3 -B core/library.py show systems/write-the-real-content-before-choosing-cards-or-a-table --standard
 python3 -B core/library.py find "component" --standard
 ```
 

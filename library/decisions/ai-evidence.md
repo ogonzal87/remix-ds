@@ -2,42 +2,66 @@
 
 These notes paraphrase Emily Campbell’s [Shape of AI](https://www.shapeof.ai/), a pattern library for AI interfaces, read in December 2026. It is one designer’s judgment, illustrated with products as they looked around 2025. We did not check those products. Count every note here as one source.
 
-## Mark AI work until a person takes it over
+## Mark AI content until a person has checked it
 
-**Source summary** Campbell recommends a visible difference between generated and human content in products that mix them, removed when someone accepts or replaces it. In the site’s examples, LogicGate drops the AI symbol after a person confirms a field, and iA Writer keeps AI text grey until it is revised. [Emily Campbell · Auto-fill, distinguishing filled fields](https://www.shapeof.ai/patterns/auto-fill) [Emily Campbell · Disclosure](https://www.shapeof.ai/patterns/disclosure) [Emily Campbell · Footprints](https://www.shapeof.ai/patterns/footprints)
+**Use when:** AI fills in fields or text next to things people wrote.
 
-**Remix’s take** The useful mark says “nobody has checked this yet.” That makes it a state with an exit, like unread. A permanent badge says where the text came from and nothing about whether to trust it.
+**Do:** give AI content a visible mark. Remove it when someone confirms or edits the content. If you need a permanent record, keep it in the history.
 
-**Try** a form with six fields filled by AI, two of them wrong. Compare a permanent AI badge with a mark that clears on confirmation. Watch whether people check each field or clear all the marks at once. If your policy requires a permanent record, keep it in the item’s history as well.
+**Why:** the mark says “nobody has checked this yet”. A label that never goes away stops being noticed.
 
-## Name the action instead of adding a sparkle
+**Example:** LogicGate removes its AI symbol after a person confirms a field. The writing app iA Writer keeps AI text grey until someone edits it.
 
-**Source summary** Campbell reports that sparkles, wands and purple have become loose signs for AI with no settled meaning. The advice is to pair icons with text, use familiar metaphors such as a pencil for editing, never rely on color alone and say what happened, as in “Summarized with AI.” AI features highlighted today may be ordinary ones later. [Emily Campbell · Iconography](https://www.shapeof.ai/patterns/iconography) [Emily Campbell · Color](https://www.shapeof.ai/patterns/color) [Emily Campbell · Disclosure, labeling the action](https://www.shapeof.ai/patterns/disclosure)
+**Source:** Shape of AI, one designer’s pattern library. We didn’t check the products it shows. [Emily Campbell · Auto-fill](https://www.shapeof.ai/patterns/auto-fill), [Disclosure](https://www.shapeof.ai/patterns/disclosure), [Footprints](https://www.shapeof.ai/patterns/footprints)
 
-**Remix’s take** If the same sparkle means generate, edit and summarize, it only tells people which team built the button. A separate AI color token also has a removal cost once most features use AI.
+## Say what the AI button does instead of using a sparkle
 
-**Try** covering the labels on every AI button in your product and asking someone what each one does. Replace the failures with a verb and an ordinary icon. Keep the AI mark only where knowing about the AI would change what a person does next.
+**Use when:** you are designing a button or label for an AI feature.
 
-## Link each claim to the passage behind it
+**Do:** use a verb and an ordinary icon, such as “Summarize” or a pencil for editing. Afterwards say what happened, such as “Summarized with AI”.
 
-**Source summary** Campbell warns that citations make an answer look authoritative even when it misreads its source. Specific claims should point to the exact passage, with a preview on hover. Missing sources should be stated. When AI combines several sources, quoted evidence should look different from the model’s own conclusions, and weak support should be labeled. [Emily Campbell · Citations](https://www.shapeof.ai/patterns/citations) [Emily Campbell · References](https://www.shapeof.ai/patterns/references) [Emily Campbell · Synthesis](https://www.shapeof.ai/patterns/synthesis) [Emily Campbell · Summary](https://www.shapeof.ai/patterns/summary)
+**Why:** sparkles, wands and purple now mean generate, edit or summarize, so they tell people nothing.
 
-**Remix’s take** A citation component has three jobs that a plain link does not. It shows the passage, admits when the passage is gone and stays off the sentences the model made up on its own. Hover also needs an equivalent for touch and keyboard.
+**Skip if:** knowing it is AI would change what people do next. Then add the AI label too.
 
-**Try** an answer with five citations where one source does not support its claim. Compare links to whole documents with links that show the passage. Measure how many people find the bad one, and how many never open any.
+**Example:** imagine covering the labels on every AI button in your product. If all that is left is a sparkle, nobody can tell the buttons apart.
 
-## Replace the blanket warning with the thing to check
+**Source:** Shape of AI, one designer’s pattern library. We didn’t check the products it shows. [Emily Campbell · Iconography](https://www.shapeof.ai/patterns/iconography), [Color](https://www.shapeof.ai/patterns/color), [Disclosure](https://www.shapeof.ai/patterns/disclosure)
 
-**Source summary** Campbell questions whether the usual line saying AI can make mistakes changes anyone’s behavior, given how often people see it. A specific note, such as asking someone to check the dates, gives them something to do. The site advises assuming that warnings will be ignored. [Emily Campbell · Caveat](https://www.shapeof.ai/patterns/caveat)
+## Link each AI claim to the exact passage it came from
 
-**Remix’s take** A sentence that appears under every answer carries no information about this answer. If the system cannot say what might be wrong, fixed small print will not make up for it.
+**Use when:** an AI answer uses documents or web pages as sources.
 
-**Try** three versions of a generated invoice summary, with a general warning, a note naming the field to check and no warning. Put an error in that field and another somewhere else. A specific note could pull attention away from the second error.
+**Do:** link to the passage and show it in a preview that also works by touch and keyboard. Say when a source is missing. Make the AI’s own conclusions look different from quotes.
 
-## Let the avatar report state before character
+**Why:** a citation makes an answer look right even when the AI misread the source. People won’t search a whole document to check.
 
-**Source summary** Campbell gives an assistant’s avatar three jobs, which are showing state, identifying who is acting and shaping trust. People need to know when it is listening, working or waiting. A realistic face or a human name can promise more ability than the product has, so a name should come with a clear AI label. [Emily Campbell · Avatar](https://www.shapeof.ai/patterns/avatar) [Emily Campbell · Name](https://www.shapeof.ai/patterns/name) [Emily Campbell · Personality](https://www.shapeof.ai/patterns/personality)
+**Example:** imagine five citations where one doesn’t support its claim. A link to a 40-page file hides that. A link to the sentence shows it.
 
-**Remix’s take** Teams tend to start with the face. The part a system has to maintain is the set of states, and it must still work at 16 pixels, with reduced motion and with sound off.
+**Source:** Shape of AI, one designer’s pattern library. We didn’t check the products it shows. [Emily Campbell · Citations](https://www.shapeof.ai/patterns/citations), [References](https://www.shapeof.ai/patterns/references), [Synthesis](https://www.shapeof.ai/patterns/synthesis), [Summary](https://www.shapeof.ai/patterns/summary)
 
-**Try** designing the listening, working, waiting and failed states with a plain circle first. Show each one for two seconds and ask what the assistant wants. Add the character afterwards and check that the answers hold.
+## Tell people what to check instead of “AI can make mistakes”
+
+**Use when:** AI output may contain errors that someone should catch.
+
+**Do:** name the part to check, such as “Check the dates”.
+
+**Why:** people stop seeing a warning that is always there. A specific one gives them something to do.
+
+**Skip if:** the system can’t tell what might be wrong. Don’t invent a warning, and don’t expect the general one to help.
+
+**Example:** imagine an invoice summary that says “Check the total”. People will check it, but they may then miss an error somewhere else.
+
+**Source:** Shape of AI, one designer’s pattern library. We didn’t check the products it shows. [Emily Campbell · Caveat](https://www.shapeof.ai/patterns/caveat)
+
+## Make the AI avatar show what it is doing before giving it a personality
+
+**Use when:** you are designing a face, icon or name for an AI assistant.
+
+**Do:** design listening, working, waiting and failed with a plain circle first. Add the character after people can tell them apart. Check it at small sizes and with motion off. Label it as AI.
+
+**Why:** people need to know whether it is their turn. A realistic face or human name also promises more than the product can do.
+
+**Example:** imagine showing each state for two seconds and asking “what does it want from you?” If people can’t answer, a nicer face won’t help.
+
+**Source:** Shape of AI, one designer’s pattern library. We didn’t check the products it shows. [Emily Campbell · Avatar](https://www.shapeof.ai/patterns/avatar), [Name](https://www.shapeof.ai/patterns/name), [Personality](https://www.shapeof.ai/patterns/personality)

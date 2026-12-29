@@ -2,11 +2,14 @@
 
 These notes paraphrase published accounts. Timestamps refer to transcripts. We did not verify video playback.
 
-## Show how one decision travels
+## Show a design change everywhere it will appear before approving it
 
-**Source summary** Wang showed leadership how proposed layouts for Twitter threads would affect other parts of the product, including direct messages. The account leaves the specific issue open. [Yuan Wang · 27:42–29:08](https://www.dive.club/deep-dives/yuan-wang)
+**Use when:** a change to one screen also affects other screens or sizes.
 
-**Remix’s take** Showing the same decision in a second setting can expose a cost that stays hidden in the first.
+**Do:** put the change side by side in each place, such as desktop, phone and messages. Check the same task in each.
 
-**Try** opening the same editing controls beside a poster on desktop and below it on a phone. Can the person still see the part that changes while dragging? Keep the user’s goal the same.
+**Why:** a change can look good on one screen and break another.
 
+**Example:** Yuan Wang showed Twitter’s leaders how new thread layouts would affect other parts of the product, including direct messages.
+
+**Source:** [Yuan Wang · 27:42–29:08](https://www.dive.club/deep-dives/yuan-wang)

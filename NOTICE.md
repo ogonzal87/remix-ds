@@ -22,6 +22,7 @@ Add a link to the specific source note and preserve its references. A design hyp
 ## Separate rights
 
 - **Sources.** Linked interviews, articles, videos, underlying transcripts, quotations, third-party products, names and trademarks remain subject to their own rights. These licenses cover only the contributors’ material. No source archive is bundled.
+- **Shape of AI.** The notes in the four `ai-` files of [library/decisions](library/decisions/) describe ideas from [Shape of AI](https://www.shapeof.ai/) by Emily Campbell, in our own words. The site’s text and images are shared under CC BY-NC-SA and are not included here. Our license covers our notes only. To reuse the site’s material, follow its terms. Emily Campbell has not endorsed these notes.
 - **Fonts.** [DM Sans](LICENSES/DM-Sans-LICENSE.txt) and [Instrument Serif](LICENSES/Instrument-Serif-LICENSE.txt) use the SIL Open Font License 1.1. Keep the corresponding copyright and license notices with redistributed fonts. Rule Lab also carries its font notices inline.
 - **Pottery images.** Rule Lab uses synthetic images created for this example. The MIT permission applies to these assets to the extent the contributors hold rights in them.
 - **Design system guidance.** The [component guidance](library/design-systems/README.md) paraphrases official documentation from IBM Carbon, Microsoft Fluent 2, GitHub Primer, PatternFly and the U.S. Web Design System. Each entry links its source. Those documents, names and trademarks remain subject to their own rights.
